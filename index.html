@@ -36,7 +36,7 @@ header p{margin:0;opacity:.85;font-size:15px}
 </style>
 <header><div class="wrap">
 <h1>영단어 <u id="hRange">101–400</u></h1>
-<p>틀린 단어는 금방 다시, 맞힌 단어는 며칠 뒤에 다시 나와요.</p>
+<p><span id="hCount"></span> · 틀린 단어는 금방 다시, 맞힌 단어는 며칠 뒤에 다시 나와요.</p>
 <div class="stats">
 <div><b id="sDue">0</b><span>오늘 복습</span></div>
 <div><b id="sNew">0</b><span>새 단어</span></div>
@@ -58,6 +58,8 @@ h2 small{font-weight:500;color:var(--soft);font-size:14px;margin-left:6px}
 .blk{border:1.5px solid var(--line);border-radius:12px;padding:8px 6px 10px;text-align:center;background:var(--bg);position:relative;overflow:hidden}
 .blk b{display:block;font:700 15px/1.2 var(--en)}
 .blk span{font-size:12px;color:var(--soft)}
+.sethd{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-weight:700;margin-top:6px;border-bottom:2px solid var(--ink);padding-bottom:2px}
+.sethd .link{font-weight:400}
 .blk em{position:absolute;left:0;bottom:0;height:4px;background:var(--ok)}
 .blk[aria-pressed=true]{border-color:var(--blue);background:var(--card);box-shadow:inset 0 0 0 1.5px var(--blue)}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
@@ -474,7 +476,501 @@ const RAW=`101|recommend|ⓥ 추천하다, 충고하다|recommendation 권고, �
 397|feel|ⓥ 느끼다, ~인 것 같다, ~한 느낌이 들다|feeling 느낌
 398|hurt|ⓝ 상처, 아픔, 고통, 손해|hurtless 해가 없는
 399|as a result|결과적으로|consequently 결과적으로
-400|correspond|ⓥ 일치하다, 교신(서신 왕래)하다|correspondence 서신`;
+400|correspond|ⓥ 일치하다, 교신(서신 왕래)하다|correspondence 서신
+401|administration office|행정실|
+402|rainstorm|폭풍우|
+403|pouring|쏟아지는|
+404|hallway|복도|
+405|slippery|미끄러운|
+406|stairway|계단|
+407|especially|특히|
+408|extra|특별히|
+409|careful|조심하는|
+410|seriously|심하게|
+411|pillow|베개|
+412|tip|조언|
+413|chef|요리사|
+414|lecture|강의|
+415|professional|전문적인|
+416|discount|할인|
+417|probably|아마도|
+418|recommend|추천하다|
+419|convenient|편리한|
+420|total|전체의|
+421|finish|끝내다, 마치다|
+422|due|(제출) 기한인|
+423|experiment|실험|
+424|process|과정|
+425|sign up|등록하다|
+426|upload|올리다|
+427|location|장소|
+428|fee|요금|
+429|souvenir|기념품|
+430|bottle|병|
+431|reasonable|적당한|
+432|regular|정규의|
+433|flashlight|손전등|
+434|register|등록하다|
+435|in advance|미리|
+436|on-site|현장(의)|
+437|waterproof|방수의|
+438|warranty|보증 기간|
+439|price|가격|
+440|delicious|맛있는|
+441|reusable|재사용할 수 있는|
+442|footprint|발자국|
+443|amount|양|
+444|throw away|버리다|
+445|environment|환경|
+446|refreshing|상쾌한|
+447|slowly|천천히|
+448|competition|경연 대회|
+449|audition|오디션|
+450|completely|완전히|
+451|amazed|놀란|
+452|situation|상황|
+453|companion|반려, 친구|
+454|scratcher|(발톱으로) 긁는 장난감|
+455|wheel|바퀴|
+456|bond|유대 관계|
+457|entertain|즐겁게 해 주다|
+458|successfully|성공적으로|
+459|raise|(자금 등을) 모으다|
+460|enough|충분한|
+461|remodel|리모델링하다, 개축하다|
+462|local|지역의|
+463|builder|건축업자|
+464|volunteer|자원하다|
+465|assistance|도움|
+466|grab|쥐다|
+467|hammer|망치|
+468|donate|기부하다|
+469|construction|공사|
+470|place|곳, 장소|
+471|notice|알아차리다|
+472|park|주차하다|
+473|neighbor|이웃|
+474|interesting|흥미를 끄는|
+475|joyfully|기쁘게|
+476|playmate|놀이 친구|
+477|drop|떨어뜨리다|
+478|floor|바닥|
+479|pray|기도하다|
+480|publishing house|출판사|
+481|mistake|실수|
+482|end up|결국 ~이 되다|
+483|happen|일어나다|
+484|misspelling|잘못 쓴 철자|
+485|fact|사실|
+486|rude|무례한|
+487|comment|말|
+488|obvious|명백한|
+489|matter|문제가 되다|
+490|fix|고치다|
+491|correct|수정하다|
+492|attractive|매력적인|
+493|command|명령(어)|
+494|make sure that|반드시 ~을 하다|
+495|document|문서, 서류|
+496|carefully|주의 깊게|
+497|reaction|반응|
+498|disappointment|실망|
+499|be linked to|~과 연관되다|
+500|pass|통과하다|
+501|silly|바보 같은|
+502|interview|면접, 인터뷰|
+503|impress|좋은 인상을 주다|
+504|entirely|완전히, 전적으로|
+505|wrong|잘못된|
+506|approach|접근 방법|
+507|accept|받아들이다|
+508|value|가치|
+509|pay-off|이득|
+510|useful|유용한|
+511|significant|의미가 있는, 중요한|
+512|virtual|가상의|
+513|work ~ out|~을 파악하다|
+514|translate|바꾸다, 번역하다, 고치다|
+515|situation|상황|
+516|care about|~에 관심을 두다, ~을 걱정하다|
+517|place value on|~에 가치를 두다|
+518|ability|능력|
+519|area|영역, 분야|
+520|concern|관심, 염려|
+521|internal|내적인|
+522|pressure|압박, 압력|
+523|achieve|성취하다|
+524|do well|성공하다|
+525|socially|사회적으로|
+526|normal|정상적인, 일반적인|
+527|doubt|의심하다; 의심|
+528|self-worth|자아 존중감|
+529|suffer|상처를 입다, 괴로워하다|
+530|activate|활성화하다|
+531|perform|수행하다, 실행하다|
+532|self-doubt|자기 의심|
+533|bother|괴롭히다|
+534|positive|긍정적인|
+535|neutral|중립적인|
+536|genuinely|진짜로, 정말로|
+537|negative|부정적인|
+538|reflection|반영|
+539|shortcoming|단점|
+540|strength|강점|
+541|objectively|객관적으로|
+542|source|원천, 근원|
+543|be involved in|~에 참여하다, ~과 관련되다|
+544|honest|솔직한|
+545|conversation|대화|
+546|back and forth|왔다 갔다 하는|
+547|information|정보|
+548|smooth|순조로운, 원활히 진행되는|
+549|exchange|주고받기, 교환|
+550|draw on|~에 의존하다|
+551|personal|개인적인|
+552|pace|속도|
+553|lie|거짓말하다|
+554|response|반응|
+555|process|처리하다|
+556|detail|세부 사항|
+557|invention|꾸며 낸 이야기, 창작|
+558|recall|기억해 내다|
+559|stored|저장된|
+560|make ~ up|~을 꾸며 내다, ~을 지어 내다|
+561|disbelieve|믿지 않다, 의심하다|
+562|pause|잠시 멈추다|
+563|end up ~ing|결국 ~하다|
+564|an item of clothing|옷 한 벌|
+565|electronic equipment|전자 기기|
+566|estimate|추산하다|
+567|spend|쓰다, 소비하다|
+568|average|평균|
+569|billion|십억|
+570|approximately|약, 대략|
+571|goods|물건, 제품, 상품|
+572|government|정부|
+573|university|대학|
+574|household|가구, 세대|
+575|gather|모으다|
+576|dust|먼지|
+577|waste|낭비, 쓰레기|
+578|in the sense of|~이라는 의미에서|
+579|pure|순전한, 순수한|
+580|rubbish|쓸모없는 물건, 쓰레기|
+581|author|작가, 저자|
+582|observe|(발언, 의견을) 말하다|
+583|stuff|물건|
+584|device|기기, 장치|
+585|access|접근하다|
+586|laptop|노트북 (컴퓨터)|
+587|e-reader|전자책 단말기|
+588|kindergarten|유치원|
+589|a third|3분의 1|
+590|rank|순위를 차지하다|
+591|slave|노예|
+592|disallow|거절하다, 허가하지 않다|
+593|entrance|입학, 입장|
+594|master's degree|석사 학위|
+595|fine arts|순수 미술|
+596|represent|대변하다, 나타내다|
+597|voice|목소리|
+598|suffer from|~으로 고통받다|
+599|injustice|부당함, 부정|
+600|recognize|인정하다|
+601|honor|표창, 명예|
+602|citizenship|시민권|
+603|hands-on|직접 해 보는, 실제 체험하는|
+604|experience|경험|
+605|participation fee|참가비|
+606|include|포함하다|
+607|activity|활동|
+608|goat|염소|
+609|pick|따다, 줍다|
+610|rain or shine|날씨에 상관없이|
+611|aquarium|수족관|
+612|entry|입장|
+613|feeding|먹이 주기|
+614|teen|십대|
+615|senior|노인|
+616|holder|소지자|
+617|receive|받다|
+618|booking|예약|
+619|accept|받아들이다|
+620|musical instrument|악기|
+621|instruction|가르침, 지도|
+622|look after|~을 관리하다, ~을 돌보다|
+623|explore|탐구하다, 탐험하다|
+624|handle|다루다|
+625|produce|만들어 내다, 생산하다|
+626|stage|단계|
+627|desire|욕구, 욕망|
+628|appropriate|알맞은|
+629|quality|질, 품질|
+630|comfortable|편안한|
+631|complex|복잡한|
+632|relevant|유의미한, 관련된|
+633|price|가격|
+634|fundamental|기본적인|
+635|drop|하락하다|
+636|consider|생각하다|
+637|chances are|아마 ~일 것이다|
+638|probably|아마|
+639|worth|가치가 있는|
+640|cheap|값이 싼|
+641|cost|~의 비용이 들다; 비용|
+642|pay|지불하다|
+643|amount|양|
+644|notice|의식하다|
+645|increase|증가|
+646|light up|(불을) 밝히다|
+647|turn ~ into ...|~을 …으로 바꾸다|
+648|nearly|거의|
+649|possible|가능한|
+650|important|중요한|
+651|aspect|측면|
+652|provide|제공하다, 주다|
+653|care|보살핌|
+654|make sure that|반드시 ~이도록 하다|
+655|need|욕구|
+656|consistently|일관되게|
+657|predictably|예측 가능하게|
+658|sense|느낌|
+659|appear|보이게 되다|
+660|schedule|일정|
+661|distress|괴로움|
+662|ensure that|~을 보장하다|
+663|environment|환경|
+664|get up|일어나다|
+665|walk|산책|
+666|hold ~ in|~을 참다|
+667|discomfort|불편함|
+668|companion|친구, 동반자|
+669|display|보이다, 나타내다|
+670|emotional|정서적인|
+671|support|지지, 뒷받침|
+672|moment|순간|
+673|withhold|주지 않고 두다|
+674|expect|기대하다|
+675|confident|자신감이 있는, 자신만만한|
+676|calm|차분한, 온화한|
+677|upset|화난; 화나게 하다|
+678|quick|빠른|
+679|calm ~ down|~을 진정시키다|
+680|act as|~으로 작용하다|
+681|distraction|주의를 돌리는 것|
+682|shift|옮기다, 이동시키다|
+683|attention|주의|
+684|treat|특별한 먹거리; (특별) 대접하다|
+685|sweet|사탕, 단 것|
+686|effective|효과적인|
+687|harmful|해로운|
+688|annoyed|짜증 난|
+689|anxious|불안한|
+690|bored|지루한|
+691|turn to|~에 의존하다|
+692|ancestor|조상|
+693|water-dwelling|물에 사는|
+694|fishlike|물고기와 같은|
+695|relative|친척|
+696|gain|얻다|
+697|opportunity|기회, 가능성|
+698|shelter|살 곳, 쉼터, 은신처|
+699|lung|폐|
+700|oxygen|산소|
+701|breathe|호흡하다|
+702|skin|피부|
+703|properly|제대로|
+704|moist|촉촉한|
+705|take a dip|잠깐 담그다, 잠깐 수영을 하다|
+706|every now and then|이따금|
+707|dry out|건조해지다|
+708|lay|(알을) 낳다|
+709|develop|발달하다, 성장하다|
+710|creature|생물|
+711|land-dwelling|육지에 사는|
+712|adult|성체|
+713|distinguish|구별하다|
+714|legally|법적으로|
+715|actually|실제로, 사실|
+716|be able to|~을 할 수 있다|
+717|effective|실질적인, 효과적인|
+718|freedom|자유|
+719|physically|물리적으로|
+720|incapable|할 수 없는|
+721|minimum|최소한|
+722|maximum|최대한|
+723|possibility|가능성|
+724|opportunity|가능성, 기회|
+725|depend on|~에 달려 있다, ~에 의존하다|
+726|business|사업|
+727|gatekeeper|문지기, 정보 관리[통제]자|
+728|prevent|막다|
+729|let in|~을 들여 보내다|
+730|label|음반사|
+731|spotlight|주목|
+732|ask for|~을 요청하다|
+733|permission|허락, 허가|
+734|fanbase|팬층|
+735|rising|증가하는|
+736|concern|우려, 염려|
+737|simply|간단히, 단순히|
+738|deliver|전달하다, 배달하다|
+739|directly|직접, 곧장|
+740|exposure|노출, 매스컴 출연|
+741|major|주요한|
+742|activity|활동|
+743|correct|적절한, 올바른|
+744|hollow|속이 빈|
+745|steel|강철|
+746|light|가벼운|
+747|foam rubber|발포 고무|
+748|center|중심부, 중앙|
+749|include|포함하다|
+750|type|유형|
+751|weight|무게|
+752|certain|특정한, 어떤|
+753|bounce|튀다|
+754|properly|적절히|
+755|solid|순수한(섞이지 않은), 고체의|
+756|rubber|고무|
+757|clay|점토|
+758|math|수학|
+759|equation|등식, 방정식|
+760|probably|아마|
+761|equal|같다|
+762|quickly|빨리|
+763|be made up of|~으로 이루어지다|
+764|hydrogen|수소|
+765|atom|원자|
+766|oxygen|산소|
+767|chemistry|화학|
+768|chemist|화학자|
+769|all the time|항상|
+770|spell ~ out|~을 상세히 다 쓰다|
+771|symbol|기호|
+772|list|나열하다, 열거하다|
+773|element|원소, 요소|
+774|form|구성하다, 형성하다|
+775|bottom|아래(의)|
+776|stand for|~을 나타내다, ~을 대표하다|
+777|meanwhile|한편|
+778|improve|발전하다|
+779|particularly|특별히|
+780|notable|눈에 띄는|
+781|meaningful|의미 있는|
+782|in the long run|장기적으로|
+783|overestimate|과대평가하다|
+784|defining|결정적인, 정의하는|
+785|underestimate|과소평가하다|
+786|value|가치|
+787|on a daily basis|매일|
+788|convince|굳게 믿게 하다, 확신시키다|
+789|massive|거대한|
+790|success|성공|
+791|require|필요로 하다|
+792|action|행동, 조치|
+793|lose weight|체중을 줄이다|
+794|win a championship|결승전에서 이기다|
+795|achieve|달성하다, 성취하다|
+796|pressure|압력|
+797|earthshaking|지축을 흔드는|
+798|tiny|작은, 사소한|
+799|over time|시간이 지남에 따라|
+800|end up|결국 ~하게 되다|
+801|conversely|역으로|
+802|decline|떨어지다, 하락하다|
+803|nearly|거의|
+804|minor|사소한|
+805|failure|패배|
+806|research|조사하다, 연구하다|
+807|native|토착의, 지방 고유의|
+808|survival|생존|
+809|human race|인류|
+810|adapt|적응하다|
+811|environment|환경|
+812|ancient|고대의|
+813|ancestor|조상|
+814|skill|기술|
+815|gap|간극, 격차|
+816|rely on|~에 의존하다|
+817|heavily|크게, 몹시|
+818|modern|현대의|
+819|technology|기술|
+820|head off|~로 향하다|
+821|wilderness|미지의 땅|
+822|prepare|준비하다, 대비하다|
+823|gear|장비|
+824|crucial|중요한|
+825|arise|발생하다, 일어나다|
+826|event|사건|
+827|avoid|피하다|
+828|pair|짝|
+829|stranger|모르는 사람, 낯선 사람|
+830|chat|이야기하다|
+831|cell phone|휴대폰|
+832|place|놓다, 두다|
+833|nearby|근처의|
+834|present|있는, 존재하는|
+835|conversation|대화|
+836|participant|참가자|
+837|report|말하다, 전하다|
+838|quality|질|
+839|relationship|관계|
+840|partner|상대|
+841|connection|관계, 연결|
+842|fall off|넘어지다|
+843|nature|천성|
+844|adult|어른|
+845|attempt|시도|
+846|judge|판단하다, 판정하다|
+847|awkward|어색한|
+848|rather than|~하기보다는|
+849|give it another shot|다시 시도해 보다|
+850|shame|애석한 일, 수치|
+851|repetition|반복|
+852|central|핵심적인|
+853|process|과정|
+854|rewire|재연결하다, 전선을 다시 배치하다|
+855|consider|생각하다, 고려하다|
+856|network|연결망, 네트워크|
+857|neuron|뉴런, 신경 세포|
+858|connect|연결하다|
+859|technique|기술|
+860|reliable|신뢰할 만한|
+861|effort|시도, 노력|
+862|hit-and-miss|마구잡이의, 되는대로 하는|
+863|involve|연관시키다|
+864|action|행동, 동작|
+865|easily|쉽게|
+866|passion|열정|
+867|kingdom|왕국|
+868|locate|위치시키다|
+869|nearby|근처의|
+870|forest|숲|
+871|necessary|필요한|
+872|preparation|준비|
+873|set out|떠나다, 출발하다|
+874|pass by|(시간이) 지나가다|
+875|previous|이전의|
+876|deerskin|사슴 가죽|
+877|fearlessly|두려움 없이|
+878|lick|핥다|
+879|palace|궁궐|
+880|spot|발견하다|
+881|aim|겨냥, 조준|
+882|perfect|완벽한|
+883|arrow|화살|
+884|order|명령하다|
+885|sight|광경|
+886|servant|신하|
+887|strange|이상한|
+888|behavior|행동|
+889|belong to|~의 것이다|
+890|mate|짝|
+891|realize|깨닫다|
+892|pain|고통|
+893|loss|상실|
+894|promise|약속|`;
 
 const SENT={21:"And then, I would recommend your colleague the films you were presenting and critiquing.",22:"The predator restlessly repeated to panic, chasing after its meat.",23:"This gorgeous grand hotel has a rich background as well as an award winning recreation room.",24:"The boy buried his brown bubble toy in the bush like a jewel.",25:"The whole village looks deserted and I find myself alone in the midst of isolation.",26:"We try to support the present and arrange things we cannot control in the future.",27:"The idiotic assistant was involved in a thorny case.",28:"We need to keep kids from drinking alcohol until they reach adulthood.",29:"Jim's girlfriend jokingly labeled him as a lovable male kitten and it made him mad.",30:"Only in a neutral background, a more valid survey can be conducted about an organization's reputation.",31:"Thanking him for adding his appetite with the chef's new recipe, the customer gave an expensive sharp knife to the chef.",32:"In the twentieth century, more demand was met by more supply with industrialization.",33:"Every aircraft is supposed to be inspected for possible cracking before its departure.",34:"Protesters let us realize the consequences of the destruction of ecosystems.",35:"Due to much criticism and disgrace about the crazy, domestic violence, Mary and Michael decided to get divorced.",36:"The consultant couldn't manage to sustain a strain during the project.",37:"A blind spot emerges from a disorder of learning in a particular sphere.",38:"Unfortunately, our jobs now have us both traveling most weeks, and we cannot keep up with simple things like the daily news.",39:"For example, to pass the time and maintain a sustainable social life, it's good to go to a party from time to time.",40:"My idle teammate attributes blame for the bad results to poor salary and surroundings of work.",41:"We are still unable to see the extraterrestrial creatures at all.",42:"This relic had a prior damage, so the private professional helped reinforce it.",43:"I visited the familiar factory which became like the hell with lots of debts and faults.",44:"This is a promise enforceable by law in the clear definition.",45:"The nurse tried to be optimistic and offered several options of nutrients to the shouting patient.",46:"The school prohibited drinking and imposed heavy punishments on any student holding liquor during prom.",47:"You must watch out for vitamins with a lot of sugar substances because they can be very damaging to your health.",48:"Ultimately, these weird problems can be solved individually.",49:"Japan's economy has been shaken and devastated due to the destructive earthquake on Earth.",50:"My roommate pleaded to do his laundry first not last because his sheets were special, so I told him to relax and go first.",51:"An emperor is a monarch who governs a massive empire.",52:"Fables are fun to read and also instructive in learning how to deal with obstacles in your life.",53:"What has been preserved by their faith belongs among the most precious possessions of mankind.",54:"Examine your thoughts, and you will find them wholly occupied with the past or the future.",55:"Make sure you tell the usher to do a thorough job vacuuming the floor, because last time he did a terrible job.",56:"The first experiments on television broadcasting began in France in the 1930s, but the French were slow to employ the new technology.",57:"The words cosmos and universe are synonyms chiefly signifying the world outside the earth.",58:"My father resents our political representative, because his head is filled with no insight or inspiration.",59:"Ronny, who has a quite active disposition, used to perform his favorite feat, springing over the fence.",61:"The polite politician said the increasing proportion of smokers left a big scar on our society.",62:"I could hardly explain the grammar or handwriting of this letter without the expertise of a professional.",63:"People move to the wild to explore its caves and cliffs.",64:"A wise man will cultivate a servant's spirit for making him faithful to the mistress of the house.",66:"In the women's magazine \"Fasten Your Fashion\", there is always fast gossip about fashionable clothes.",67:"Those solemn but sweet organ notes had set up a revolution in him.",68:"When Steve's mother entered the room, she could only stare at a state of mess of steel merchandise that her son had purchased.",69:"Though we cannot dismiss his opinion completely, his argument is not persuasive.",70:"Although natives, including me, were generous to him and moreover, offered warm hospitality, he kept missing his hometown and got homesick.",71:"For most parents, rejoicing at their child's talents and nurturing them not to tease others seem to be the norm.",72:"At the farewell party, we were choked up with emotion by the beautiful chords made by fellows in the choir.",73:"Currency is merely a convenient medium of exchange.",74:"Back in the day, knights were earnest, chivalrous warriors who never dreaded their drastic duties.",75:"Their distinctive speckle patterns attracted too many harmful enemies.",76:"Solitude reveals all of nature's secrets to him and envelops him in its pleasure.",77:"Day by day, my stepmother serves the fried pork chops to the orphans who live around our town.",78:"From this standpoint, you can barely hear the spokesman's speech in the sport stadium because of the loud trumpets from the band.",79:"Since its foundation, the organization won the prize for its work in several districts.",80:"I hope that you no longer feel hurt or uncomfortable in any way as a result of our corresponding."};
 
@@ -536,6 +1032,500 @@ const KO={};`21|그런 다음에, 나는 당신이 발표하고 논평한 영화
 78|이 위치에서는 악단의 시끄러운 트럼펫 소리 때문에 경기장에서 대변인의 연설을 거의 들을 수 없다.
 79|창설 이후로 그 단체는 여러 지역에서 한 일로 상을 받았다.
 80|나는 우리가 서신을 주고받은 결과로 네가 더 이상 어떤 식으로든 상처받거나 불편하지 않기를 바란다.`.split('\n').forEach(l=>{const [n,t]=l.split('|');KO[n]=t});
+const QN={};`401|1
+402|1
+403|1
+404|1
+405|1
+406|1
+407|1
+408|1
+409|1
+410|1
+411|2
+412|2
+413|3
+414|4
+415|4
+416|5
+417|5
+418|6
+419|6
+420|6
+421|7
+422|7
+423|7
+424|7
+425|8
+426|8
+427|8
+428|8
+429|8
+430|8
+431|8
+432|9
+433|9
+434|9
+435|9
+436|9
+437|10
+438|10
+439|11
+440|12
+441|13
+442|13
+443|13
+444|13
+445|13
+446|14
+447|14
+448|15
+449|15
+450|15
+451|15
+452|15
+453|16~17
+454|16~17
+455|16~17
+456|16~17
+457|16~17
+458|18
+459|18
+460|18
+461|18
+462|18
+463|18
+464|18
+465|18
+466|18
+467|18
+468|18
+469|18
+470|18
+471|19
+472|19
+473|19
+474|19
+475|19
+476|19
+477|19
+478|19
+479|19
+480|20
+481|20
+482|20
+483|20
+484|20
+485|20
+486|20
+487|20
+488|20
+489|20
+490|20
+491|20
+492|20
+493|20
+494|20
+495|20
+496|20
+497|21
+498|21
+499|21
+500|21
+501|21
+502|21
+503|21
+504|21
+505|21
+506|21
+507|21
+508|21
+509|21
+510|21
+511|21
+512|21
+513|21
+514|21
+515|21
+516|22
+517|22
+518|22
+519|22
+520|22
+521|22
+522|22
+523|22
+524|22
+525|22
+526|22
+527|22
+528|22
+529|22
+530|22
+531|22
+532|22
+533|22
+534|22
+535|22
+536|22
+537|22
+538|22
+539|22
+540|22
+541|22
+542|22
+543|23
+544|23
+545|23
+546|23
+547|23
+548|23
+549|23
+550|23
+551|23
+552|23
+553|23
+554|23
+555|23
+556|23
+557|23
+558|23
+559|23
+560|23
+561|23
+562|23
+563|24
+564|24
+565|24
+566|24
+567|24
+568|24
+569|24
+570|24
+571|24
+572|24
+573|24
+574|24
+575|24
+576|24
+577|24
+578|24
+579|24
+580|24
+581|24
+582|24
+583|24
+584|25
+585|25
+586|25
+587|25
+588|25
+589|25
+590|25
+591|26
+592|26
+593|26
+594|26
+595|26
+596|26
+597|26
+598|26
+599|26
+600|26
+601|26
+602|26
+603|27
+604|27
+605|27
+606|27
+607|27
+608|27
+609|27
+610|27
+611|28
+612|28
+613|28
+614|28
+615|28
+616|28
+617|28
+618|28
+619|28
+620|29
+621|29
+622|29
+623|29
+624|29
+625|29
+626|29
+627|29
+628|29
+629|29
+630|29
+631|29
+632|29
+633|30
+634|30
+635|30
+636|30
+637|30
+638|30
+639|30
+640|30
+641|30
+642|30
+643|30
+644|30
+645|30
+646|30
+647|30
+648|30
+649|30
+650|31
+651|31
+652|31
+653|31
+654|31
+655|31
+656|31
+657|31
+658|31
+659|31
+660|31
+661|31
+662|31
+663|31
+664|31
+665|31
+666|31
+667|31
+668|31
+669|31
+670|31
+671|31
+672|31
+673|31
+674|31
+675|31
+676|31
+677|32
+678|32
+679|32
+680|32
+681|32
+682|32
+683|32
+684|32
+685|32
+686|32
+687|32
+688|32
+689|32
+690|32
+691|32
+692|33
+693|33
+694|33
+695|33
+696|33
+697|33
+698|33
+699|33
+700|33
+701|33
+702|33
+703|33
+704|33
+705|33
+706|33
+707|33
+708|33
+709|33
+710|33
+711|33
+712|33
+713|34
+714|34
+715|34
+716|34
+717|34
+718|34
+719|34
+720|34
+721|34
+722|34
+723|34
+724|34
+725|34
+726|35
+727|35
+728|35
+729|35
+730|35
+731|35
+732|35
+733|35
+734|35
+735|35
+736|35
+737|35
+738|35
+739|35
+740|35
+741|36
+742|36
+743|36
+744|36
+745|36
+746|36
+747|36
+748|36
+749|36
+750|36
+751|36
+752|36
+753|36
+754|36
+755|36
+756|36
+757|36
+758|37
+759|37
+760|37
+761|37
+762|37
+763|37
+764|37
+765|37
+766|37
+767|37
+768|37
+769|37
+770|37
+771|37
+772|37
+773|37
+774|37
+775|37
+776|37
+777|38
+778|38
+779|38
+780|38
+781|38
+782|38
+783|38
+784|38
+785|38
+786|38
+787|38
+788|38
+789|38
+790|38
+791|38
+792|38
+793|38
+794|38
+795|38
+796|38
+797|38
+798|38
+799|38
+800|38
+801|38
+802|38
+803|38
+804|38
+805|38
+806|39
+807|39
+808|39
+809|39
+810|39
+811|39
+812|39
+813|39
+814|39
+815|39
+816|39
+817|39
+818|39
+819|39
+820|39
+821|39
+822|39
+823|39
+824|39
+825|39
+826|39
+827|39
+828|40
+829|40
+830|40
+831|40
+832|40
+833|40
+834|40
+835|40
+836|40
+837|40
+838|40
+839|40
+840|40
+841|40
+842|41~42
+843|41~42
+844|41~42
+845|41~42
+846|41~42
+847|41~42
+848|41~42
+849|41~42
+850|41~42
+851|41~42
+852|41~42
+853|41~42
+854|41~42
+855|41~42
+856|41~42
+857|41~42
+858|41~42
+859|41~42
+860|41~42
+861|41~42
+862|41~42
+863|41~42
+864|41~42
+865|41~42
+866|43~45
+867|43~45
+868|43~45
+869|43~45
+870|43~45
+871|43~45
+872|43~45
+873|43~45
+874|43~45
+875|43~45
+876|43~45
+877|43~45
+878|43~45
+879|43~45
+880|43~45
+881|43~45
+882|43~45
+883|43~45
+884|43~45
+885|43~45
+886|43~45
+887|43~45
+888|43~45
+889|43~45
+890|43~45
+891|43~45
+892|43~45
+893|43~45
+894|43~45`.split('\n').forEach(l=>{const [n,t]=l.split('|');QN[n]=t});
 const PH={};`101|ˌrɛkəˈmɛnd
 102|fɪlm
 103|ˈkɑːliːɡ
@@ -835,11 +1825,507 @@ const PH={};`101|ˌrɛkəˈmɛnd
 397|fiːl
 398|hɝːt
 399|æz ə rɪˈzʌlt
-400|ˌkɔːrəˈspɑːnd`.split('\n').forEach(l=>{const [n,p]=l.split('|');PH[n]=p});
+400|ˌkɔːrəˈspɑːnd
+401|ədˌmɪnəˈstreɪʃən ˌɔːfɪs
+402|ˈreɪnstɔːrm
+403|ˈpɔːrɪŋ
+404|ˈhɔːlweɪ
+405|ˈslɪpəri
+406|ˈstɛrweɪ
+407|ɪˈspɛʃəli
+408|ˈɛkstrə
+409|ˈkɛrfəl
+410|ˈsɪriəsli
+411|ˈpɪloʊ
+412|tɪp
+413|ʃɛf
+414|ˈlɛktʃɚ
+415|prəˈfɛʃənəl
+416|ˈdɪskaʊnt
+417|ˈprɑːbəbli
+418|ˌrɛkəˈmɛnd
+419|kənˈviːnjənt
+420|ˈtoʊtl
+421|ˈfɪnɪʃ
+422|duː
+423|ɪkˈspɛrəmənt
+424|ˈprɑːsɛs
+425|ˌsaɪn ˈʌp
+426|ˈʌploʊd
+427|loʊˈkeɪʃən
+428|fiː
+429|ˌsuːvəˈnɪr
+430|ˈbɑːtl
+431|ˈriːzənəbəl
+432|ˈrɛɡjəlɚ
+433|ˈflæʃlaɪt
+434|ˈrɛdʒɪstɚ
+435|ɪn ədˈvæns
+436|ˌɑːnˈsaɪt
+437|ˈwɔːtɚpruːf
+438|ˈwɔːrənti
+439|praɪs
+440|dɪˈlɪʃəs
+441|riˈjuːzəbəl
+442|ˈfʊtprɪnt
+443|əˈmaʊnt
+444|ˌθroʊ əˈweɪ
+445|ɪnˈvaɪrənmənt
+446|rɪˈfrɛʃɪŋ
+447|ˈsloʊli
+448|ˌkɑːmpəˈtɪʃən
+449|ɔːˈdɪʃən
+450|kəmˈpliːtli
+451|əˈmeɪzd
+452|ˌsɪtʃuˈeɪʃən
+453|kəmˈpænjən
+454|ˈskrætʃɚ
+455|wiːl
+456|bɑːnd
+457|ˌɛntɚˈteɪn
+458|səkˈsɛsfəli
+459|reɪz
+460|ɪˈnʌf
+461|ˌriːˈmɑːdl
+462|ˈloʊkəl
+463|ˈbɪldɚ
+464|ˌvɑːlənˈtɪr
+465|əˈsɪstəns
+466|ɡræb
+467|ˈhæmɚ
+468|ˈdoʊneɪt
+469|kənˈstrʌkʃən
+470|pleɪs
+471|ˈnoʊtɪs
+472|pɑːrk
+473|ˈneɪbɚ
+474|ˈɪntrəstɪŋ
+475|ˈdʒɔɪfəli
+476|ˈpleɪmeɪt
+477|drɑːp
+478|flɔːr
+479|preɪ
+480|ˈpʌblɪʃɪŋ ˌhaʊs
+481|mɪˈsteɪk
+482|ˌɛnd ˈʌp
+483|ˈhæpən
+484|ˌmɪsˈspɛlɪŋ
+485|fækt
+486|ruːd
+487|ˈkɑːmɛnt
+488|ˈɑːbviəs
+489|ˈmætɚ
+490|fɪks
+491|kəˈrɛkt
+492|əˈtræktɪv
+493|kəˈmænd
+494|ˌmeɪk ˈʃʊr ðət
+495|ˈdɑːkjəmənt
+496|ˈkɛrfəli
+497|riˈækʃən
+498|ˌdɪsəˈpɔɪntmənt
+499|bi ˈlɪŋkt tə
+500|pæs
+501|ˈsɪli
+502|ˈɪntɚvjuː
+503|ɪmˈprɛs
+504|ɪnˈtaɪɚli
+505|rɔːŋ
+506|əˈproʊtʃ
+507|əkˈsɛpt
+508|ˈvæljuː
+509|ˈpeɪɔːf
+510|ˈjuːsfəl
+511|sɪɡˈnɪfɪkənt
+512|ˈvɝːtʃuəl
+513|ˌwɝːk ~ ˈaʊt
+514|trænsˈleɪt
+515|ˌsɪtʃuˈeɪʃən
+516|ˈkɛr əˌbaʊt
+517|ˌpleɪs ˈvæljuː ɑːn
+518|əˈbɪləti
+519|ˈɛriə
+520|kənˈsɝːn
+521|ɪnˈtɝːnl
+522|ˈprɛʃɚ
+523|əˈtʃiːv
+524|ˌduː ˈwɛl
+525|ˈsoʊʃəli
+526|ˈnɔːrməl
+527|daʊt
+528|ˌsɛlfˈwɝːθ
+529|ˈsʌfɚ
+530|ˈæktəveɪt
+531|pɚˈfɔːrm
+532|ˌsɛlfˈdaʊt
+533|ˈbɑːðɚ
+534|ˈpɑːzətɪv
+535|ˈnuːtrəl
+536|ˈdʒɛnjuɪnli
+537|ˈnɛɡətɪv
+538|rɪˈflɛkʃən
+539|ˈʃɔːrtkʌmɪŋ
+540|strɛŋθ
+541|əbˈdʒɛktɪvli
+542|sɔːrs
+543|bi ɪnˈvɑːlvd ɪn
+544|ˈɑːnɪst
+545|ˌkɑːnvɚˈseɪʃən
+546|ˌbæk ən ˈfɔːrθ
+547|ˌɪnfɚˈmeɪʃən
+548|smuːð
+549|ɪksˈtʃeɪndʒ
+550|ˈdrɔː ɑːn
+551|ˈpɝːsənəl
+552|peɪs
+553|laɪ
+554|rɪˈspɑːns
+555|ˈprɑːsɛs
+556|ˈdiːteɪl
+557|ɪnˈvɛnʃən
+558|rɪˈkɔːl
+559|stɔːrd
+560|ˌmeɪk ~ ˈʌp
+561|ˌdɪsbɪˈliːv
+562|pɔːz
+563|ˌɛnd ˈʌp ~ɪŋ
+564|ən ˈaɪtəm əv ˈkloʊðɪŋ
+565|ɪˌlɛkˈtrɑːnɪk ɪˈkwɪpmənt
+566|ˈɛstəmeɪt
+567|spɛnd
+568|ˈævərɪdʒ
+569|ˈbɪljən
+570|əˈprɑːksəmətli
+571|ɡʊdz
+572|ˈɡʌvɚnmənt
+573|ˌjuːnəˈvɝːsəti
+574|ˈhaʊshoʊld
+575|ˈɡæðɚ
+576|dʌst
+577|weɪst
+578|ɪn ðə ˈsɛns əv
+579|pjʊr
+580|ˈrʌbɪʃ
+581|ˈɔːθɚ
+582|əbˈzɝːv
+583|stʌf
+584|dɪˈvaɪs
+585|ˈæksɛs
+586|ˈlæptɑːp
+587|ˈiːˌriːdɚ
+588|ˈkɪndɚˌɡɑːrtn
+589|ə ˈθɝːd
+590|ræŋk
+591|sleɪv
+592|ˌdɪsəˈlaʊ
+593|ˈɛntrəns
+594|ˈmæstɚz dɪˌɡriː
+595|ˌfaɪn ˈɑːrts
+596|ˌrɛprɪˈzɛnt
+597|vɔɪs
+598|ˈsʌfɚ frəm
+599|ɪnˈdʒʌstɪs
+600|ˈrɛkəɡnaɪz
+601|ˈɑːnɚ
+602|ˈsɪtəzənʃɪp
+603|ˌhændzˈɑːn
+604|ɪkˈspɪriəns
+605|pɑːrˌtɪsəˈpeɪʃən ˌfiː
+606|ɪnˈkluːd
+607|ækˈtɪvəti
+608|ɡoʊt
+609|pɪk
+610|ˌreɪn ɚ ˈʃaɪn
+611|əˈkwɛriəm
+612|ˈɛntri
+613|ˈfiːdɪŋ
+614|tiːn
+615|ˈsiːnjɚ
+616|ˈhoʊldɚ
+617|rɪˈsiːv
+618|ˈbʊkɪŋ
+619|əkˈsɛpt
+620|ˈmjuːzɪkəl ˈɪnstrəmənt
+621|ɪnˈstrʌkʃən
+622|ˌlʊk ˈæftɚ
+623|ɪkˈsplɔːr
+624|ˈhændl
+625|prəˈduːs
+626|steɪdʒ
+627|dɪˈzaɪɚ
+628|əˈproʊpriət
+629|ˈkwɑːləti
+630|ˈkʌmftɚbəl
+631|kəmˈplɛks
+632|ˈrɛləvənt
+633|praɪs
+634|ˌfʌndəˈmɛntl
+635|drɑːp
+636|kənˈsɪdɚ
+637|ˈtʃænsɪz ɑːr
+638|ˈprɑːbəbli
+639|wɝːθ
+640|tʃiːp
+641|kɔːst
+642|peɪ
+643|əˈmaʊnt
+644|ˈnoʊtɪs
+645|ˈɪnkriːs
+646|ˌlaɪt ˈʌp
+647|ˌtɝːn ~ ˈɪntuː
+648|ˈnɪrli
+649|ˈpɑːsəbəl
+650|ɪmˈpɔːrtnt
+651|ˈæspɛkt
+652|prəˈvaɪd
+653|kɛr
+654|ˌmeɪk ˈʃʊr ðət
+655|niːd
+656|kənˈsɪstəntli
+657|prɪˈdɪktəbli
+658|sɛns
+659|əˈpɪr
+660|ˈskɛdʒuːl
+661|dɪˈstrɛs
+662|ɪnˈʃʊr ðət
+663|ɪnˈvaɪrənmənt
+664|ˌɡɛt ˈʌp
+665|wɔːk
+666|ˌhoʊld ~ ˈɪn
+667|dɪsˈkʌmfɚt
+668|kəmˈpænjən
+669|dɪˈspleɪ
+670|ɪˈmoʊʃənəl
+671|səˈpɔːrt
+672|ˈmoʊmənt
+673|wɪθˈhoʊld
+674|ɪkˈspɛkt
+675|ˈkɑːnfədənt
+676|kɑːm
+677|ʌpˈsɛt
+678|kwɪk
+679|ˌkɑːm ~ ˈdaʊn
+680|ˈækt æz
+681|dɪˈstrækʃən
+682|ʃɪft
+683|əˈtɛnʃən
+684|triːt
+685|swiːt
+686|ɪˈfɛktɪv
+687|ˈhɑːrmfəl
+688|əˈnɔɪd
+689|ˈæŋkʃəs
+690|bɔːrd
+691|ˈtɝːn tuː
+692|ˈænsɛstɚ
+693|ˈwɔːtɚˌdwɛlɪŋ
+694|ˈfɪʃlaɪk
+695|ˈrɛlətɪv
+696|ɡeɪn
+697|ˌɑːpɚˈtuːnəti
+698|ˈʃɛltɚ
+699|lʌŋ
+700|ˈɑːksɪdʒən
+701|briːð
+702|skɪn
+703|ˈprɑːpɚli
+704|mɔɪst
+705|ˌteɪk ə ˈdɪp
+706|ˈɛvri ˌnaʊ ən ˈðɛn
+707|ˌdraɪ ˈaʊt
+708|leɪ
+709|dɪˈvɛləp
+710|ˈkriːtʃɚ
+711|ˈlændˌdwɛlɪŋ
+712|əˈdʌlt
+713|dɪˈstɪŋɡwɪʃ
+714|ˈliːɡəli
+715|ˈæktʃuəli
+716|bi ˈeɪbəl tə
+717|ɪˈfɛktɪv
+718|ˈfriːdəm
+719|ˈfɪzɪkli
+720|ɪnˈkeɪpəbəl
+721|ˈmɪnəməm
+722|ˈmæksəməm
+723|ˌpɑːsəˈbɪləti
+724|ˌɑːpɚˈtuːnəti
+725|dɪˈpɛnd ɑːn
+726|ˈbɪznəs
+727|ˈɡeɪtkiːpɚ
+728|prɪˈvɛnt
+729|ˌlɛt ˈɪn
+730|ˈleɪbəl
+731|ˈspɑːtlaɪt
+732|ˈæsk fɔːr
+733|pɚˈmɪʃən
+734|ˈfænbeɪs
+735|ˈraɪzɪŋ
+736|kənˈsɝːn
+737|ˈsɪmpli
+738|dɪˈlɪvɚ
+739|dəˈrɛktli
+740|ɪkˈspoʊʒɚ
+741|ˈmeɪdʒɚ
+742|ækˈtɪvəti
+743|kəˈrɛkt
+744|ˈhɑːloʊ
+745|stiːl
+746|laɪt
+747|ˌfoʊm ˈrʌbɚ
+748|ˈsɛntɚ
+749|ɪnˈkluːd
+750|taɪp
+751|weɪt
+752|ˈsɝːtn
+753|baʊns
+754|ˈprɑːpɚli
+755|ˈsɑːlɪd
+756|ˈrʌbɚ
+757|kleɪ
+758|mæθ
+759|ɪˈkweɪʒən
+760|ˈprɑːbəbli
+761|ˈiːkwəl
+762|ˈkwɪkli
+763|bi ˌmeɪd ˈʌp əv
+764|ˈhaɪdrədʒən
+765|ˈætəm
+766|ˈɑːksɪdʒən
+767|ˈkɛməstri
+768|ˈkɛmɪst
+769|ˌɔːl ðə ˈtaɪm
+770|ˌspɛl ~ ˈaʊt
+771|ˈsɪmbəl
+772|lɪst
+773|ˈɛləmənt
+774|fɔːrm
+775|ˈbɑːtəm
+776|ˈstænd fɔːr
+777|ˈmiːnwaɪl
+778|ɪmˈpruːv
+779|pɚˈtɪkjəlɚli
+780|ˈnoʊtəbəl
+781|ˈmiːnɪŋfəl
+782|ɪn ðə ˈlɔːŋ ˌrʌn
+783|ˌoʊvɚˈɛstəmeɪt
+784|dɪˈfaɪnɪŋ
+785|ˌʌndɚˈɛstəmeɪt
+786|ˈvæljuː
+787|ɑːn ə ˈdeɪli ˌbeɪsɪs
+788|kənˈvɪns
+789|ˈmæsɪv
+790|səkˈsɛs
+791|rɪˈkwaɪɚ
+792|ˈækʃən
+793|ˌluːz ˈweɪt
+794|ˌwɪn ə ˈtʃæmpiənʃɪp
+795|əˈtʃiːv
+796|ˈprɛʃɚ
+797|ˈɝːθˌʃeɪkɪŋ
+798|ˈtaɪni
+799|ˌoʊvɚ ˈtaɪm
+800|ˌɛnd ˈʌp
+801|kənˈvɝːsli
+802|dɪˈklaɪn
+803|ˈnɪrli
+804|ˈmaɪnɚ
+805|ˈfeɪljɚ
+806|rɪˈsɝːtʃ · ⓝ ˈriːsɝːtʃ
+807|ˈneɪtɪv
+808|sɚˈvaɪvəl
+809|ˌhjuːmən ˈreɪs
+810|əˈdæpt
+811|ɪnˈvaɪrənmənt
+812|ˈeɪnʃənt
+813|ˈænsɛstɚ
+814|skɪl
+815|ɡæp
+816|rɪˈlaɪ ɑːn
+817|ˈhɛvəli
+818|ˈmɑːdɚn
+819|tɛkˈnɑːlədʒi
+820|ˌhɛd ˈɔːf
+821|ˈwɪldɚnəs
+822|prɪˈpɛr
+823|ɡɪr
+824|ˈkruːʃəl
+825|əˈraɪz
+826|ɪˈvɛnt
+827|əˈvɔɪd
+828|pɛr
+829|ˈstreɪndʒɚ
+830|tʃæt
+831|ˈsɛl ˌfoʊn
+832|pleɪs
+833|ˌnɪrˈbaɪ
+834|ˈprɛzənt
+835|ˌkɑːnvɚˈseɪʃən
+836|pɑːrˈtɪsəpənt
+837|rɪˈpɔːrt
+838|ˈkwɑːləti
+839|rɪˈleɪʃənʃɪp
+840|ˈpɑːrtnɚ
+841|kəˈnɛkʃən
+842|ˌfɔːl ˈɔːf
+843|ˈneɪtʃɚ
+844|əˈdʌlt
+845|əˈtɛmpt
+846|dʒʌdʒ
+847|ˈɔːkwɚd
+848|ˈræðɚ ðən
+849|ˌɡɪv ɪt əˌnʌðɚ ˈʃɑːt
+850|ʃeɪm
+851|ˌrɛpəˈtɪʃən
+852|ˈsɛntrəl
+853|ˈprɑːsɛs
+854|ˌriːˈwaɪɚ
+855|kənˈsɪdɚ
+856|ˈnɛtwɝːk
+857|ˈnʊrɑːn
+858|kəˈnɛkt
+859|tɛkˈniːk
+860|rɪˈlaɪəbəl
+861|ˈɛfɚt
+862|ˌhɪt ən ˈmɪs
+863|ɪnˈvɑːlv
+864|ˈækʃən
+865|ˈiːzəli
+866|ˈpæʃən
+867|ˈkɪŋdəm
+868|ˈloʊkeɪt
+869|ˌnɪrˈbaɪ
+870|ˈfɔːrɪst
+871|ˈnɛsəsɛri
+872|ˌprɛpəˈreɪʃən
+873|ˌsɛt ˈaʊt
+874|ˌpæs ˈbaɪ
+875|ˈpriːviəs
+876|ˈdɪrskɪn
+877|ˈfɪrləsli
+878|lɪk
+879|ˈpæləs
+880|spɑːt
+881|eɪm
+882|ˈpɝːfɪkt
+883|ˈæroʊ
+884|ˈɔːrdɚ
+885|saɪt
+886|ˈsɝːvənt
+887|streɪndʒ
+888|bɪˈheɪvjɚ
+889|bɪˈlɔːŋ tə
+890|meɪt
+891|ˈriːəlaɪz
+892|peɪn
+893|lɔːs
+894|ˈprɑːmɪs`.split('\n').forEach(l=>{const [n,p]=l.split('|');PH[n]=p});
 const ipa=x=>PH[x.n]?`<div class="ipa">/${esc(PH[x.n])}/</div>`:'';
 const W=RAW.split('\n').map(l=>{const [n,w,m,d,s]=l.split('|');return{n:+n,w,m,d:d||'',star:s==='*',g:Math.floor((+n-101)/5)+21}});
 const BYN={};W.forEach(x=>BYN[x.n]=x);
-const BLOCKS=[];for(let i=101;i<=400;i+=20)BLOCKS.push([i,Math.min(i+19,400)]);
+const LAST=W[W.length-1].n;
+const SETS=[{t:'수능 기출 문장 단어',a:101,b:400},{t:'단어정리 (모의고사 1~45번)',a:401,b:LAST}];
+const BLOCKS=[];SETS.forEach((s,si)=>{for(let i=s.a;i<=s.b;i+=20)BLOCKS.push([i,Math.min(i+19,s.b),si])});
 const DAY=864e5,GAP=[0,0,1,3,7,16];
 const $=i=>document.getElementById(i);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -876,8 +2362,9 @@ function pool(){
 function renderHome(){
  stats();
  $('filters').innerHTML=FILTERS.map(([k,t])=>`<button class="chip${k==='star'?' red':''}" data-f="${k}" aria-pressed="${U.filter===k}">${t}</button>`).join('');
- $('blocks').innerHTML=BLOCKS.map(([a,b],i)=>{let d=0;for(let n=a;n<=b;n++)if(level(n)==='done')d++;
-  return `<button class="blk" data-b="${i}" aria-pressed="${U.blocks.includes(i)}"><b>${a}–${b}</b><span>${d}/${b-a+1} 외움</span><em style="width:${d/(b-a+1)*100}%"></em></button>`}).join('');
+ $('blocks').innerHTML=BLOCKS.map(([a,b,si],i)=>{let d=0;for(let n=a;n<=b;n++)if(level(n)==='done')d++;
+  const hd=(i===0||BLOCKS[i-1][2]!==si)?`<div class="sethd"><span>${esc(SETS[si].t)}</span><button class="link" data-set="${si}">이 단어장 전체 선택</button></div>`:'';
+  return hd+`<button class="blk" data-b="${i}" aria-pressed="${U.blocks.includes(i)}"><b>${a}–${b}</b><span>${d}/${b-a+1} 외움</span><em style="width:${d/(b-a+1)*100}%"></em></button>`}).join('');
  $('modes').innerHTML=MODES.map(([k,t,s])=>`<button class="mode" data-m="${k}" aria-pressed="${U.mode===k}"><b>${t}</b><span>${s}</span></button>`).join('');
  $('sizes').innerHTML=SIZES.map(s=>`<button class="chip" data-s="${s}" aria-pressed="${U.size===s}">${s||'모두'}</button>`).join('');
  $('autoSay').checked=U.say;
@@ -889,7 +2376,8 @@ function renderHome(){
 }
 
 $('filters').onclick=e=>{const b=e.target.closest('[data-f]');if(b){U.filter=b.dataset.f;renderHome()}};
-$('blocks').onclick=e=>{const b=e.target.closest('[data-b]');if(!b)return;const i=+b.dataset.b;U.blocks=U.blocks.includes(i)?U.blocks.filter(x=>x!==i):[...U.blocks,i].sort((a,b)=>a-b);renderHome()};
+$('blocks').onclick=e=>{const sb=e.target.closest('[data-set]');if(sb){const si=+sb.dataset.set;U.blocks=BLOCKS.map((x,i)=>x[2]===si?i:-1).filter(i=>i>=0);renderHome();return}
+ const b=e.target.closest('[data-b]');if(!b)return;const i=+b.dataset.b;U.blocks=U.blocks.includes(i)?U.blocks.filter(x=>x!==i):[...U.blocks,i].sort((a,b)=>a-b);renderHome()};
 $('modes').onclick=e=>{const b=e.target.closest('[data-m]');if(b){U.mode=b.dataset.m;renderHome()}};
 $('sizes').onclick=e=>{const b=e.target.closest('[data-s]');if(b){U.size=+b.dataset.s;renderHome()}};
 $('allBtn').onclick=()=>{U.blocks=BLOCKS.map((_,i)=>i);renderHome()};
@@ -917,7 +2405,7 @@ function exHTML(x,blank){
  const tr=KO[x.g]?`<button type="button" class="trb" data-tr>해석 보기 ▾</button><div class="tr hide">${esc(KO[x.g])}</div>`:'';
  return `<div class="ex">${h}${tr}</div>`;
 }
-const derivHTML=x=>x.d?`<div class="deriv">▶ ${esc(x.d).replace(/^([A-Za-z'~\-\/ =]+?)(?= [^A-Za-z]|$)/,'<b>$1</b>')}</div>`:'';
+const derivHTML=x=>QN[x.n]?`<div class="deriv">모의고사 단어정리 ${esc(QN[x.n])}번</div>`:x.d?`<div class="deriv">▶ ${esc(x.d).replace(/^([A-Za-z'~\-\/ =]+?)(?= [^A-Za-z]|$)/,'<b>$1</b>')}</div>`:'';
 const starBtn=x=>`<button class="star${U.star[x.n]?' on':''}" data-star="${x.n}" aria-label="밑줄 표시">★</button>`;
 
 let S=null;
@@ -960,7 +2448,7 @@ function drawCard(x){
 function flip(){S.flipped=true;$('back')?.classList.remove('hide');const t=$('tapTxt');if(t)t.textContent=''}
 
 function choices(x,field){
- let others=shuffle(W.filter(y=>y.n!==x.n&&y.m!==x.m));
+ let others=shuffle(W.filter(y=>y.n!==x.n&&y.m!==x.m&&y.w!==x.w));
  return shuffle([x,...others.slice(0,3)]);
 }
 function drawE2K(x){
@@ -1058,7 +2546,7 @@ $('items').onclick=e=>{const b=e.target.closest('[data-ls]');if(!b)return;const 
 $('items').addEventListener('dblclick',e=>{const it=e.target.closest('.item');if(it)speak(it.querySelector('b').textContent)});
 
 addEventListener('claude:export',e=>e.detail.setRows('#items',W.map(x=>({'번호':x.n,'단어':x.w,'발음기호':PH[x.n]||'','뜻':x.m,'파생어':x.d,'밑줄':U.star[x.n]?'★':''}))));
-{const a=W[0].n,b=W[W.length-1].n;$('hRange').textContent=a+'–'+b}
+{const a=W[0].n,b=W[W.length-1].n;$('hRange').textContent=a+'–'+b;$('hCount').textContent=W.length+'개'}
 renderHome();
 }
 </script>
