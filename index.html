@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>영단어 암기</title>
-<meta name="claude:search" content="영어 단어장 웹앱. 단어를 누르면 뜻이 나오고, 미국식 발음기호 옆 버튼으로 발음을 듣는다. 20개씩 묶음으로 넘기며 외우고 별표로 어려운 단어를 표시한다.">
+<meta name="claude:search" content="영어 단어장 웹앱. 단어를 누르면 뜻이 나오고, 미국식 발음기호 옆 버튼으로 발음을 듣는다. 20개씩 묶음으로 넘기며 외우고, 별표를 누른 못 외운 단어는 따로 모아 다시 연습한다.">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=Noto+Sans:wght@400;500&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0f1220);--ink:light-dark(#141726,#eceef7);--soft:light-dark(#5d6275,#a6abc0);--line:light-dark(#e3e5ee,#2a2f45);--card:light-dark(#f4f5fa,#181c2e);--blue:light-dark(#1d2f8a,#8fa3ff);--red:light-dark(#d4202c,#ff5a63);--en:"Archivo",system-ui,sans-serif;--ipa:"Noto Sans","Charis SIL","Segoe UI",sans-serif}
@@ -33,15 +33,21 @@ select{flex:1 1 200px}
 #q{flex:1 1 160px}
 .chip{border:1.5px solid var(--line);border-radius:22px;padding:0 14px;font-size:15px;background:var(--bg)}
 .chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.chip.red[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+.tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-bottom:10px;background:var(--card);padding:4px;border-radius:14px}
+.tabs button{border-radius:11px;font-weight:700;font-size:15px}
+.tabs button[aria-pressed=true]{background:var(--bg);box-shadow:0 1px 3px rgba(0,0,0,.15)}
+#tabStar[aria-pressed=true]{background:var(--red);color:#fff}
+#tabStar b{display:inline-block;min-width:24px;padding:0 6px;border-radius:10px;background:rgba(127,127,127,.2);font-size:13px}
+.tip{background:var(--card);border-radius:12px;padding:10px 12px;font-size:14px;color:var(--soft);margin:10px 0 0}
 </style>
 <header><div class="wrap">
 <h1>영단어 <u id="hRange"></u></h1>
 <p><span id="hCount"></span> · 단어를 누르면 뜻이 나와요</p>
 </div></header>
 <div class="tools"><div class="wrap">
-<div class="row"><select id="blk" aria-label="묶음"></select><input id="q" type="search" placeholder="단어·뜻 찾기"></div>
-<div class="row" style="margin-top:8px"><button class="chip" id="allBtn" aria-pressed="false">뜻 모두 보기</button><button class="chip red" id="starOnly" aria-pressed="false">★만 보기</button><button class="chip" id="shufBtn" aria-pressed="false">순서 섞기</button></div>
+<div class="tabs"><button id="tabAll" aria-pressed="true">전체 단어장</button><button id="tabStar" aria-pressed="false">★ 못 외운 단어 <b id="starCnt">0</b></button></div>
+<div class="row" id="blkRow"><select id="blk" aria-label="묶음"></select><input id="q" type="search" placeholder="단어·뜻 찾기"></div>
+<div class="row" style="margin-top:8px"><button class="chip" id="allBtn" aria-pressed="false">뜻 모두 보기</button><button class="chip" id="shufBtn" aria-pressed="false">순서 섞기</button></div>
 </div></div>
 
 <style>
@@ -69,7 +75,7 @@ select{flex:1 1 200px}
 .empty{color:var(--soft);text-align:center;padding:30px 0}
 </style>
 <main class="wrap"><div id="list"></div>
-<div class="pager"><button id="prev">← 이전 묶음</button><button id="next">다음 묶음 →</button></div></main>
+<div class="pager" id="pager"><button id="prev">← 이전 묶음</button><button id="next">다음 묶음 →</button></div></main>
 
 <script>
 {
@@ -2227,7 +2233,7 @@ const U=Object.assign({star:{}},saved.U||{});
 if(typeof U.blk!=='number')U.blk=0;
 W.forEach(x=>{if(U.star[x.n]===undefined)U.star[x.n]=x.star});
 function save(){try{saved.U=U;localStorage.setItem(KEY,JSON.stringify(saved))}catch(e){}}
-let open=new Set(),showAll=false,starOnly=false,shuf=false,order=null;
+let open=new Set(),showAll=false,view='all',shuf=false,order=null;
 
 let VOICE=null;
 function pickVoice(){try{const vs=speechSynthesis.getVoices().filter(v=>/^en[-_]US/i.test(v.lang));const pref=['Samantha','Google US English','Microsoft Aria','Microsoft Jenny','Microsoft Zira','Alex'];VOICE=pref.map(p=>vs.find(v=>v.name.includes(p))).find(Boolean)||vs.find(v=>v.localService)||vs[0]||null}catch(e){}}
@@ -2253,23 +2259,28 @@ $('hRange').textContent=W[0].n+'–'+LAST;$('hCount').textContent=W.length+'개'
 function items(){
  const q=$('q').value.trim().toLowerCase();
  let r;
- if(q)r=W.filter(x=>x.w.toLowerCase().includes(q)||x.m.includes(q)||String(x.n)===q);
+ const base=view==='star'?W.filter(x=>U.star[x.n]):W;
+ if(q)r=base.filter(x=>x.w.toLowerCase().includes(q)||x.m.includes(q)||String(x.n)===q);
+ else if(view==='star')r=base;
  else{const [a,b]=BLOCKS[U.blk];r=W.filter(x=>x.n>=a&&x.n<=b)}
- if(starOnly)r=r.filter(x=>U.star[x.n]);
  if(shuf){if(!order||order.key!==r.map(x=>x.n).join()){const s=[...r];for(let i=s.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[s[i],s[j]]=[s[j],s[i]]}order={key:r.map(x=>x.n).join(),list:s}}r=order.list}
  return r;
 }
 function render(){
  const r=items(),q=$('q').value.trim();
  $('blk').value=U.blk;$('blk').disabled=!!q;
+ const sc=W.filter(x=>U.star[x.n]).length;$('starCnt').textContent=sc;
+ $('tabAll').setAttribute('aria-pressed',view==='all');$('tabStar').setAttribute('aria-pressed',view==='star');
+ $('blk').classList.toggle('hide',view==='star');$('pager').classList.toggle('hide',view==='star');
  $('list').innerHTML=r.length?r.map(x=>{const o=showAll||open.has(x.n);return `<div class="it" data-n="${x.n}"><div class="top">
  <span class="n">${x.n}</span><button class="w" data-w aria-expanded="${o}">${esc(x.w)}</button>
  <div class="ipa"><span>/${esc(PH[x.n]||'')}/</span><button class="say" data-say aria-label="발음 듣기">🔈</button></div>
  <button class="st${U.star[x.n]?' on':''}" data-st aria-label="별표">★</button></div>
- ${o?`<div class="mean"><b>${esc(x.m)}</b>${extra(x)}${exHTML(x)}</div>`:''}</div>`}).join(''):'<p class="empty">해당하는 단어가 없어요.</p>';
+ ${o?`<div class="mean"><b>${esc(x.m)}</b>${extra(x)}${exHTML(x)}</div>`:''}</div>`}).join(''):(view==='star'&&!q?'<p class="empty">아직 모은 단어가 없어요.<br>전체 단어장에서 못 외운 단어의 ★를 눌러 모아 보세요.</p>':'<p class="empty">해당하는 단어가 없어요.</p>');
+ if(view==='star'&&r.length)$('list').insertAdjacentHTML('afterbegin',`<p class="tip">★ ${r.length}개 · 외운 단어는 ★를 다시 눌러 빼세요.</p>`);
  $('prev').disabled=!!q||U.blk===0;$('next').disabled=!!q||U.blk===BLOCKS.length-1;
  $('allBtn').setAttribute('aria-pressed',showAll);$('allBtn').textContent=showAll?'뜻 모두 가리기':'뜻 모두 보기';
- $('starOnly').setAttribute('aria-pressed',starOnly);$('shufBtn').setAttribute('aria-pressed',shuf);
+$('shufBtn').setAttribute('aria-pressed',shuf);
 }
 function go(i){U.blk=i;open.clear();order=null;save();render();window.scrollTo(0,0)}
 
@@ -2284,7 +2295,8 @@ $('blk').onchange=e=>go(+e.target.value);
 $('prev').onclick=()=>go(U.blk-1);$('next').onclick=()=>go(U.blk+1);
 $('q').oninput=()=>{order=null;render()};
 $('allBtn').onclick=()=>{showAll=!showAll;open.clear();render()};
-$('starOnly').onclick=()=>{starOnly=!starOnly;order=null;render()};
+function setView(v){view=v;open.clear();order=null;$('q').value='';render();window.scrollTo(0,0)}
+$('tabAll').onclick=()=>setView('all');$('tabStar').onclick=()=>setView('star');
 $('shufBtn').onclick=()=>{shuf=!shuf;order=null;open.clear();render()};
 addEventListener('claude:export',e=>e.detail.setRows('#list',items().map(x=>({'번호':x.n,'단어':x.w,'발음기호':PH[x.n]||'','뜻':x.m,'별표':U.star[x.n]?'★':''}))));
 render();
