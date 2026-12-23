@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>영단어 암기</title>
-<meta name="claude:search" content="영어 단어장 웹앱. 단어를 누르면 뜻이 나오고, 미국식 발음기호 옆 버튼으로 발음을 듣는다. 20개씩 묶음으로 넘기며 외우고, 별표를 누른 못 외운 단어는 따로 모아 다시 연습한다.">
+<meta name="claude:search" content="영어 단어장 웹앱. 단어를 누르면 뜻이 나오고, 미국식 발음기호 옆 버튼으로 발음을 듣는다. 20개씩 묶음으로 넘기며 외우고, 별표를 누른 못 외운 단어는 따로 모아 다시 연습하고, 4지선다로 뜻이나 단어를 고르는 연습도 한다.">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=Noto+Sans:wght@400;500&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0f1220);--ink:light-dark(#141726,#eceef7);--soft:light-dark(#5d6275,#a6abc0);--line:light-dark(#e3e5ee,#2a2f45);--card:light-dark(#f4f5fa,#181c2e);--blue:light-dark(#1d2f8a,#8fa3ff);--red:light-dark(#d4202c,#ff5a63);--en:"Archivo",system-ui,sans-serif;--ipa:"Noto Sans","Charis SIL","Segoe UI",sans-serif}
@@ -33,7 +33,7 @@ select{flex:1 1 200px}
 #q{flex:1 1 160px}
 .chip{border:1.5px solid var(--line);border-radius:22px;padding:0 14px;font-size:15px;background:var(--bg)}
 .chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-bottom:10px;background:var(--card);padding:4px;border-radius:14px}
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:10px;background:var(--card);padding:4px;border-radius:14px}
 .tabs button{border-radius:11px;font-weight:700;font-size:15px}
 .tabs button[aria-pressed=true]{background:var(--bg);box-shadow:0 1px 3px rgba(0,0,0,.15)}
 #tabStar[aria-pressed=true]{background:var(--red);color:#fff}
@@ -45,9 +45,9 @@ select{flex:1 1 200px}
 <p><span id="hCount"></span> · 단어를 누르면 뜻이 나와요</p>
 </div></header>
 <div class="tools"><div class="wrap">
-<div class="tabs"><button id="tabAll" aria-pressed="true">전체 단어장</button><button id="tabStar" aria-pressed="false">★ 못 외운 단어 <b id="starCnt">0</b></button></div>
+<div class="tabs"><button id="tabAll" aria-pressed="true">전체 단어장</button><button id="tabStar" aria-pressed="false">★ 못 외운 단어 <b id="starCnt">0</b></button><button id="tabQuiz" aria-pressed="false">4지선다</button></div>
 <div class="row" id="blkRow"><select id="blk" aria-label="묶음"></select><input id="q" type="search" placeholder="단어·뜻 찾기"></div>
-<div class="row" style="margin-top:8px"><button class="chip" id="allBtn" aria-pressed="false">뜻 모두 보기</button><button class="chip" id="shufBtn" aria-pressed="false">순서 섞기</button></div>
+<div class="row" id="chipRow" style="margin-top:8px"><button class="chip" id="allBtn" aria-pressed="false">뜻 모두 보기</button><button class="chip" id="shufBtn" aria-pressed="false">순서 섞기</button></div>
 </div></div>
 
 <style>
@@ -74,7 +74,62 @@ select{flex:1 1 200px}
 .pager button:disabled{opacity:.35}
 .empty{color:var(--soft);text-align:center;padding:30px 0}
 </style>
-<main class="wrap"><div id="list"></div>
+<style>
+#quiz{padding:14px 0 40px}
+#quiz h2{font-size:17px;margin:16px 0 8px}
+#quiz select{width:100%}
+.dir{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.dir button{border:1.5px solid var(--line);border-radius:14px;padding:10px;text-align:left;background:var(--bg)}
+.dir button b{display:block}.dir button span{font-size:13px;color:var(--soft)}
+.dir button[aria-pressed=true]{border-color:var(--blue);box-shadow:inset 0 0 0 1.5px var(--blue)}
+.go{width:100%;margin-top:16px;background:var(--red);color:#fff;border-radius:14px;font-weight:700;font-size:18px;min-height:56px}
+.go:disabled{opacity:.4}
+.qtop{display:flex;align-items:center;gap:10px}
+.qtop .bar{flex:1;height:8px;background:var(--line);border-radius:4px;overflow:hidden}
+.qtop .bar i{display:block;height:100%;background:var(--blue);transition:width .3s}
+.qtop span{font:600 14px var(--en);color:var(--soft)}
+.qcard{margin-top:14px;background:var(--card);border-radius:20px;padding:24px 16px;text-align:center;border:1.5px solid var(--line);position:relative}
+.qcard .qn{position:absolute;top:10px;left:14px;font:600 13px var(--en);color:var(--soft)}
+.qcard .big{font:800 40px/1.1 var(--en);overflow-wrap:anywhere}
+.qcard .qm{font-size:20px;font-weight:700}
+.qcard .ipa{justify-content:center;margin-top:6px}
+.ch{display:grid;gap:10px;margin-top:14px}
+.ch button{text-align:left;border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;font-size:16px;background:var(--bg);display:flex;gap:10px}
+.ch button i{font:700 14px var(--en);color:var(--soft);font-style:normal;padding-top:2px}
+.ch button.en{font:700 20px var(--en)}
+.ch .right{border-color:#1f9d5c;background:light-dark(#dff3e8,#123324)}
+.ch .wrong{border-color:var(--red);background:light-dark(#fde7e8,#3a1b20)}
+.fb{margin-top:12px;font-weight:700;text-align:center;min-height:24px}
+.fb.ok{color:light-dark(#127a4a,#4fd08f)}.fb.bad{color:var(--red)}
+.next{width:100%;margin-top:10px;background:var(--ink);color:var(--bg);border-radius:14px;font-weight:700;min-height:54px}
+.score{font:800 60px/1 var(--en);color:var(--blue);text-align:center;margin:16px 0}
+.wl div{display:flex;gap:12px;padding:10px 4px;border-bottom:1px solid var(--line);align-items:baseline}
+.wl b{font:700 17px var(--en);flex:0 0 42%;overflow-wrap:anywhere}.wl span{font-size:14px;color:var(--soft)}
+.chk{display:flex;gap:8px;align-items:center;margin-top:12px;font-size:15px}.chk input{width:20px;height:20px}
+</style>
+<section id="quiz" class="wrap hide">
+<div id="qSetup">
+<h2>어떤 단어로 할까요?</h2>
+<select id="qRange" aria-label="연습 범위"></select>
+<h2>방법</h2>
+<div class="dir"><button data-dir="e2k" aria-pressed="true"><b>뜻 고르기</b><span>영어 보고 뜻 고르기</span></button><button data-dir="k2e" aria-pressed="false"><b>단어 고르기</b><span>뜻 보고 영어 고르기</span></button></div>
+<label class="chk"><input type="checkbox" id="autoStar" checked> 틀린 단어는 ★ 못 외운 단어에 넣기</label>
+<label class="chk"><input type="checkbox" id="autoSay"> 문제가 나올 때 발음 듣기</label>
+<button class="go" id="qStart">시작하기</button>
+</div>
+<div id="qPlay" class="hide">
+<div class="qtop"><button class="chip" id="qQuit">✕ 그만</button><div class="bar"><i id="qBar"></i></div><span id="qProg"></span></div>
+<div id="qStage"></div>
+</div>
+<div id="qDone" class="hide">
+<p class="score" id="qScore"></p>
+<p id="qMsg" style="text-align:center;color:var(--soft)"></p>
+<div class="wl" id="qWrong"></div>
+<button class="go" id="qAgain">틀린 단어만 다시</button>
+<button class="next" id="qBack">처음으로</button>
+</div>
+</section>
+<main class="wrap" id="mainList"><div id="list"></div>
 <div class="pager" id="pager"><button id="prev">← 이전 묶음</button><button id="next">다음 묶음 →</button></div></main>
 
 <script>
@@ -2272,7 +2327,8 @@ function render(){
  const r=items(),q=$('q').value.trim();
  $('blk').value=U.blk;$('blk').disabled=!!q;
  const sc=W.filter(x=>U.star[x.n]).length;$('starCnt').textContent=sc;
- $('tabAll').setAttribute('aria-pressed',view==='all');$('tabStar').setAttribute('aria-pressed',view==='star');
+ $('tabAll').setAttribute('aria-pressed',view==='all');$('tabStar').setAttribute('aria-pressed',view==='star');$('tabQuiz').setAttribute('aria-pressed',view==='quiz');
+ const qz=view==='quiz';$('quiz').classList.toggle('hide',!qz);$('mainList').classList.toggle('hide',qz);$('blkRow').classList.toggle('hide',qz);$('chipRow').classList.toggle('hide',qz);if(qz){renderSetup();return}
  $('blk').classList.toggle('hide',view==='star');$('pager').classList.toggle('hide',view==='star');
  $('list').innerHTML=r.length?r.map(x=>{const o=showAll||open.has(x.n);return `<div class="it" data-n="${x.n}"><div class="top">
  <span class="n">${x.n}</span><button class="w" data-w aria-expanded="${o}">${esc(x.w)}</button>
@@ -2298,7 +2354,66 @@ $('prev').onclick=()=>go(U.blk-1);$('next').onclick=()=>go(U.blk+1);
 $('q').oninput=()=>{order=null;render()};
 $('allBtn').onclick=()=>{showAll=!showAll;open.clear();render()};
 function setView(v){view=v;open.clear();order=null;$('q').value='';render();window.scrollTo(0,0)}
-$('tabAll').onclick=()=>setView('all');$('tabStar').onclick=()=>setView('star');
+$('tabAll').onclick=()=>setView('all');$('tabStar').onclick=()=>setView('star');$('tabQuiz').onclick=()=>{showQ('qSetup');setView('quiz')};
+
+/* ---------- 4지선다 ---------- */
+let Q=null;U.dir=U.dir||'e2k';
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+function showQ(id){['qSetup','qPlay','qDone'].forEach(s=>$(s).classList.toggle('hide',s!==id))}
+function renderSetup(){
+ const sc=W.filter(x=>U.star[x.n]).length,cur=$('qRange').value;
+ $('qRange').innerHTML=`<option value="star">★ 못 외운 단어 (${sc}개)</option>`+SETS.map((s,si)=>`<optgroup label="${esc(s.t)}"><option value="set${si}">${esc(s.t)} 전체</option>`+BLOCKS.map(([a,b,k],i)=>k===si?`<option value="${i}">${a}–${b}</option>`:'').join('')+'</optgroup>').join('');
+ $('qRange').value=cur||U.qr||String(U.blk);if(!$('qRange').value)$('qRange').value=String(U.blk);
+ document.querySelectorAll('[data-dir]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.dir===U.dir));
+ $('autoSay').checked=!!U.qsay;
+}
+function rangeWords(v){
+ if(v==='star')return W.filter(x=>U.star[x.n]);
+ if(v.startsWith('set')){const s=SETS[+v.slice(3)];return W.filter(x=>x.n>=s.a&&x.n<=s.b)}
+ const [a,b]=BLOCKS[+v];return W.filter(x=>x.n>=a&&x.n<=b);
+}
+document.querySelectorAll('[data-dir]').forEach(b=>b.onclick=()=>{U.dir=b.dataset.dir;save();renderSetup()});
+$('qRange').onchange=e=>{U.qr=e.target.value;save()};
+$('autoSay').onchange=e=>{U.qsay=e.target.checked;save()};
+function startQ(list){
+ if(!list.length){$('qStart').textContent='단어가 없어요';setTimeout(()=>$('qStart').textContent='시작하기',1500);return}
+ Q={q:shuffle(list).map(x=>x.n),total:list.length,done:0,right:0,first:new Set(),wrong:new Set(),ans:false};
+ showQ('qPlay');nextQ();
+}
+$('qStart').onclick=()=>startQ(rangeWords($('qRange').value));
+function nextQ(){
+ $('qBar').style.width=Q.done/Q.total*100+'%';$('qProg').textContent=Q.done+'/'+Q.total;
+ if(!Q.q.length)return doneQ();
+ const x=BYN[Q.q.shift()];Q.cur=x;Q.ans=false;
+ const pool=shuffle(W.filter(y=>y.n!==x.n&&y.w!==x.w&&y.m!==x.m&&(x.n>=1001)===(y.n>=1001)));
+ const ch=shuffle([x,...pool.slice(0,3)]);const e=U.dir==='e2k';
+ $('qStage').innerHTML=`<div class="qcard"><span class="qn">${x.n}</span>${e?`<div class="big">${esc(x.w)}</div><div class="ipa"><span>/${esc(PH[x.n]||'')}/</span><button class="say" data-qsay aria-label="발음 듣기">🔈</button></div>`:`<div class="qm">${esc(x.m)}</div>`}</div>
+ <div class="ch">${ch.map((y,i)=>`<button class="${e?'':'en'}" data-c="${y.n}"><i>${i+1}</i><span>${esc(e?y.m:y.w)}</span></button>`).join('')}</div><div id="qAfter"></div>`;
+ if(e&&U.qsay)speak(x.w);
+}
+function answer(btn){
+ if(Q.ans)return;Q.ans=true;const x=Q.cur,ok=+btn.dataset.c===x.n;
+ document.querySelectorAll('[data-c]').forEach(b=>{if(+b.dataset.c===x.n)b.classList.add('right');else if(b===btn)b.classList.add('wrong');b.disabled=true});
+ if(!Q.first.has(x.n)){Q.first.add(x.n);if(ok)Q.right++;else Q.wrong.add(x.n)}
+ if(ok)Q.done++;else{Q.q.splice(Math.min(Q.q.length,3),0,x.n);if($('autoStar').checked){U.star[x.n]=true;save()}}
+ speak(x.w);
+ $('qAfter').innerHTML=`<div class="fb ${ok?'ok':'bad'}">${ok?'정답!':'정답: '+esc(U.dir==='e2k'?x.m:x.w)}</div><div style="text-align:center;font-size:15px;color:var(--soft)">${esc(x.w)} <span style="font-family:var(--ipa);color:var(--blue)">/${esc(PH[x.n]||'')}/</span> — ${esc(x.m)}</div><button class="next" id="qNext">다음 →</button>`;
+ $('qNext').focus();
+}
+$('qStage').onclick=e=>{const c=e.target.closest('[data-c]');if(c)return answer(c);if(e.target.closest('[data-qsay]'))return speak(Q.cur.w);if(e.target.closest('#qNext'))nextQ()};
+document.addEventListener('keydown',e=>{if(view!=='quiz'||$('qPlay').classList.contains('hide')||e.target.tagName==='INPUT'||e.target.tagName==='SELECT')return;
+ if(!Q.ans&&/^[1-4]$/.test(e.key))document.querySelectorAll('[data-c]')[+e.key-1]?.click();else if(Q.ans&&(e.key==='Enter'||e.key===' ')){e.preventDefault();nextQ()}});
+function doneQ(){
+ showQ('qDone');const w=[...Q.wrong].map(n=>BYN[n]);Q.last=w;
+ $('qScore').textContent=Q.right+'/'+Q.total;
+ $('qMsg').textContent=w.length?'한 번에 맞힌 개수예요. 틀린 단어는 아래에 있어요.':'모두 한 번에 맞혔어요!';
+ $('qWrong').innerHTML=w.map(x=>`<div><b>${esc(x.w)}</b><span>${esc(x.m)}</span></div>`).join('');
+ $('qAgain').classList.toggle('hide',!w.length);
+ $('starCnt').textContent=W.filter(x=>U.star[x.n]).length;
+}
+$('qAgain').onclick=()=>startQ(Q.last);
+$('qBack').onclick=()=>{showQ('qSetup');renderSetup()};
+$('qQuit').onclick=()=>{try{speechSynthesis.cancel()}catch(e){}showQ('qSetup');renderSetup();$('starCnt').textContent=W.filter(x=>U.star[x.n]).length};
 $('shufBtn').onclick=()=>{shuf=!shuf;order=null;open.clear();render()};
 addEventListener('claude:export',e=>e.detail.setRows('#list',items().map(x=>({'번호':x.n,'단어':x.w,'발음기호':PH[x.n]||'','뜻':x.m,'별표':U.star[x.n]?'★':''}))));
 render();
