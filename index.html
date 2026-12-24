@@ -134,107 +134,7 @@ select{flex:1 1 200px}
 
 <script>
 {
-const RAW=`201|still|ⓐ 조용한, 정지한 ⓐⓓ 아직, (비교급 강조) 더욱|stillness 고요
-202|able|ⓐ ~할 수 있는, 유능한|unable ~할 수 없는
-203|extraterrestrial|ⓐ 지구 밖의 ⓝ 지구 밖의 생물, 우주인|terrestrial 지구의
-204|creature|ⓝ 창조물, 생물|creatural 피조물의
-205|(not) at all|전혀, 조금도 ~가 아니다|at all costs 어떠한 희생을 치러도
-206|relic|ⓝ 유물, 유적, 자취|relict 미망인|*
-207|prior|ⓐ 이전의, 앞의|priority 우선권
-208|private|ⓐ 사적인, 내밀한, 사립의|privacy 사생활
-209|professional|ⓐ 직업의, 전문가의 ⓝ 전문가|profession 직업
-210|reinforce|ⓥ 강화하다, 증강하다|reinforcement 보급
-211|familiar|ⓐ 친숙한, 익숙한, 친한|familiarity 친숙함
-212|factory|ⓝ 공장, 제조소|plant 공장
-213|debt|ⓝ 빚, 채무|debtor 채무자
-214|fault|ⓝ 결점, 흠, 과실|faultless 잘못 없는
-215|hell|ⓝ 지옥, 고통, 꾸중|like hell (죽을 정도로) 열심히
-216|promise|ⓝ 약속|appointment 약속
-217|enforce|ⓥ (법률을) 실시하다, 집행하다, 강요하다|enforceable 시행할 수 있는|*
-218|law|ⓝ 법률, 법규, 법학|lawyer 변호사
-219|clear|ⓐ 명백한, 맑은, 투명한|clearly 분명하게
-220|definition|ⓝ 정의, 선명도, 의미|define 정의하다
-221|nurse|ⓝ 간호사, 유모|nursing 간호
-222|optimistic|ⓐ 낙천주의의, 낙관적인|optimism 낙천주의|*
-223|option|ⓝ 선택, 선택할 수 있는 것|optional 선택적인
-224|nutrient|ⓝ 영양소|nutrition 영양
-225|shout|ⓥ 외치다, 큰 소리를 내다 ⓝ 외침|shouting 외침
-226|prohibit|ⓥ 금하다, 방해하다|prohibition 금지|*
-227|impose|ⓥ 부과하다, 강제하다, 과세하다|imposition 강제
-228|heavy|ⓐ 무거운, 대량의, 격렬한|heavyweight 몸무게가 많이 나가는
-229|hold|ⓥ 들다, 갖고 있다, 잡다|grab 쥐다
-230|prom|ⓝ 무도회|ball 무도회, 공
-231|watch out|주의하다, 경계하다|watchout 주의, 경계
-232|vitamin|ⓝ 비타민|vitaminize 비타민을 첨가하다
-233|sugar|ⓝ 설탕, 당류 ⓥ 설탕을 치다|sugarcane 사탕수수
-234|substance|ⓝ 물질, 재료, 실체|substantial 실체의
-235|very|ⓐⓓ 대단히, 바로 그|greatly 매우
-236|ultimate|ⓐ 최후의, 최고의, 근본적인|ultimately 궁극적으로
-237|weird|ⓐ 이상한, 수상한, 불가사의한|weirdo 별난 사람|*
-238|problem|ⓝ 문제, 골칫거리|problematic 문제가 있는
-239|solve|ⓥ 풀다, 해석하다, 설명하다, 해결하다|solution 해결책
-240|individually|ⓐⓓ 개별적으로, 각각 따로|individualism 개인주의
-241|economy|ⓝ 경제, 절약|economics 경제학
-242|devastate|ⓥ 황폐화시키다, 철저히 파괴하다|devastation 황폐화|*
-243|destructive|ⓐ 파괴적인, 해를 끼치는|destruct 파괴하다
-244|earthquake|ⓝ 지진|earthquake center 진원지
-245|earth|ⓝ 지구, 대지, 흙|earthworm 지렁이
-246|plead|ⓥ 애원하다, 변론하다|pleading 변론
-247|laundry|ⓝ 빨래, 세탁물, 세탁소|launder 세탁하다
-248|last|ⓐ 최후의, 최근의 ⓐⓓ 마지막으로 ⓥ 계속되다|lasting 영속하는
-249|special|ⓐ 특별한, 특수한, 고유의|specialist 전문가
-250|relax|ⓥ 늦추다, 풀다, 긴장을 늦추다|relaxation 긴장 완화
-251|emperor|ⓝ 황제, 제왕|emperorship 제위
-252|monarch|ⓝ 군주, 주권자|monarchism 군주주의
-253|govern|ⓥ 다스리다, 통치하다, 제어하다|governance 통치, 관리
-254|massive|ⓐ 크고 무거운, 큰 덩어리의|mass 큰 덩어리|*
-255|empire|ⓝ 제국|imperial 제국의
-256|fable|ⓝ 우화, 꾸며낸 이야기|Aesop's Fables 이솝 우화
-257|fun|ⓝ 즐거움, 재미, 장난 ⓐ 재미있는, 즐거운|funny 우스운
-258|instructive|ⓐ 교육적인, 교훈적인|instruction 설명, 지시
-259|deal with|다루다, 처리하다|dealing 거래
-260|obstacle|ⓝ 장애, 장애물|obstruction 방해, 차단|*
-261|preserve|ⓥ 보호하다, 보존하다, 유지하다, 저장하다|preservation 보존
-262|belong|ⓥ ~에 속하다|belonging 소유물, 재산
-263|among|전 ~의 사이에|amongst ~사이에
-264|precious|ⓐ 귀중한, 값비싼|precious few 극소수의
-265|mankind|ⓝ 인류, 인간|love for mankind 인류애
-266|examine|ⓥ 조사하다, 검토하다, 검사하다, 진행하다|examination 조사, 검토
-267|thought|ⓝ 생각, 사고, 사색|thoughtful 사려 깊은
-268|be occupied with|~에 얽매이다, 전념하다|occupy 차지하다
-269|past|ⓝ 과거 ⓐ 지나간, 지난, 이전의|pastime 취미
-270|future|ⓝ 미래 ⓐ 앞날의, 미래의, 이후의|futurity 미래
-271|tell|ⓥ 말하다, 나타내다, 알리다|tell apart 구별하다
-272|usher|ⓝ 안내인, (왕실) 의전관 ⓥ 안내하다|usherette 여자 안내원|*
-273|thorough|ⓐ 완전한, 철저한|thoroughness 철저함|*
-274|vacuum|ⓝ 진공 ⓥ 진공청소기로 청소하다|vacuum cleaner 진공청소기
-275|terrible|ⓐ 무서운, 엄한|terrify 겁에 질리게 만들다
-276|experiment|ⓝ 실험 ⓥ 실험하다|experimental 실험적인
-277|begin|ⓥ 시작하다, 시작되다|beginner 초보자
-278|slow|ⓐ 느린, 완행의, 미적거리는|slowly 느리게
-279|employ|ⓥ 쓰다, 고용하다, 사용하다|employment 고용
-280|technology|ⓝ 기술, 기계, 장비|technological 기술적인
-281|cosmos|ⓝ 우주, 질서, 완전한 체계, 코스모스(식물)|cosmic 우주의
-282|universe|ⓝ 우주, 세계|universal 일반적인
-283|synonym|ⓝ 동의어|antonym 반의어
-284|chiefly|ⓐⓓ 주로, 대개|chiefless 수령이 없는|*
-285|signify|ⓥ 의미하다, 중요하다|significance 중요성
-286|resent|ⓥ 분개하다, 원망하다|resentful 분개한|*
-287|representative|ⓝ 대표자, 대리인, 국회의원 ⓐ 대표하는|represent 대표하다|*
-288|head|ⓝ 머리, 우두머리, 두뇌 ⓥ 선두에 서다, 나아가다|
-289|insight|ⓝ 통찰력, 간파|insightful 통찰력 있는
-290|inspiration|ⓝ 영감, 암시|inspire 영감을 불어넣다|*
-291|disposition|ⓝ (타고난) 기질, 성향, 배열|dispositive 방향을 결정하는|*
-292|feat|ⓝ 위업, 솜씨, 재주|feature 특징|*
-293|spring|ⓥ 튀어 오르다, 튕겨지다 ⓝ 스프링|spring 봄
-294|favorite|ⓐ 마음에 드는, 좋아하는|favoritism 편애
-295|fence|ⓝ 울타리, 담 ⓥ 울타리를 치다|fenceless 울타리가 없는
-296|vineyard|ⓝ 포도원, 포도밭|vinery 포도원
-297|need|ⓝ 필요, 필요한 것 ⓥ 필요로 하다|needy 곤궁한, 궁핍한
-298|plenty of|ⓐ 많은, 다량의|plenty 풍부한 양
-299|expose|ⓥ 드러내다, 폭로하다, 내놓다|exposure 노출
-300|climate|ⓝ 기후, 지방, 풍토|climatic 기후의
-301|say|ⓥ 말하다, 주장하다|saying 격언
+const RAW=`301|say|ⓥ 말하다, 주장하다|saying 격언
 302|politician|ⓝ 정치가, 정객|politics 정치
 303|proportion|ⓝ 비율, 정도, 몫|proportional 균형 잡힌|*
 304|scar|ⓝ 흉터, 고통 ⓥ 상처를 남기다|scar-faced 얼굴에 흉터가 있는
@@ -1028,27 +928,8 @@ const RAW=`201|still|ⓐ 조용한, 정지한 ⓐⓓ 아직, (비교급 강조) 
 1492|pain|고통|
 1493|loss|상실|
 1494|promise|약속|`;
-const SENT={41:"We are still unable to see the extraterrestrial creatures at all.",42:"This relic had a prior damage, so the private professional helped reinforce it.",43:"I visited the familiar factory which became like the hell with lots of debts and faults.",44:"This is a promise enforceable by law in the clear definition.",45:"The nurse tried to be optimistic and offered several options of nutrients to the shouting patient.",46:"The school prohibited drinking and imposed heavy punishments on any student holding liquor during prom.",47:"You must watch out for vitamins with a lot of sugar substances because they can be very damaging to your health.",48:"Ultimately, these weird problems can be solved individually.",49:"Japan's economy has been shaken and devastated due to the destructive earthquake on Earth.",50:"My roommate pleaded to do his laundry first not last because his sheets were special, so I told him to relax and go first.",51:"An emperor is a monarch who governs a massive empire.",52:"Fables are fun to read and also instructive in learning how to deal with obstacles in your life.",53:"What has been preserved by their faith belongs among the most precious possessions of mankind.",54:"Examine your thoughts, and you will find them wholly occupied with the past or the future.",55:"Make sure you tell the usher to do a thorough job vacuuming the floor, because last time he did a terrible job.",56:"The first experiments on television broadcasting began in France in the 1930s, but the French were slow to employ the new technology.",57:"The words cosmos and universe are synonyms chiefly signifying the world outside the earth.",58:"My father resents our political representative, because his head is filled with no insight or inspiration.",59:"Ronny, who has a quite active disposition, used to perform his favorite feat, springing over the fence.",61:"The polite politician said the increasing proportion of smokers left a big scar on our society.",62:"I could hardly explain the grammar or handwriting of this letter without the expertise of a professional.",63:"People move to the wild to explore its caves and cliffs.",64:"A wise man will cultivate a servant's spirit for making him faithful to the mistress of the house.",66:"In the women's magazine \"Fasten Your Fashion\", there is always fast gossip about fashionable clothes.",67:"Those solemn but sweet organ notes had set up a revolution in him.",68:"When Steve's mother entered the room, she could only stare at a state of mess of steel merchandise that her son had purchased.",69:"Though we cannot dismiss his opinion completely, his argument is not persuasive.",70:"Although natives, including me, were generous to him and moreover, offered warm hospitality, he kept missing his hometown and got homesick.",71:"For most parents, rejoicing at their child's talents and nurturing them not to tease others seem to be the norm.",72:"At the farewell party, we were choked up with emotion by the beautiful chords made by fellows in the choir.",73:"Currency is merely a convenient medium of exchange.",74:"Back in the day, knights were earnest, chivalrous warriors who never dreaded their drastic duties.",75:"Their distinctive speckle patterns attracted too many harmful enemies.",76:"Solitude reveals all of nature's secrets to him and envelops him in its pleasure.",77:"Day by day, my stepmother serves the fried pork chops to the orphans who live around our town.",78:"From this standpoint, you can barely hear the spokesman's speech in the sport stadium because of the loud trumpets from the band.",79:"Since its foundation, the organization won the prize for its work in several districts.",80:"I hope that you no longer feel hurt or uncomfortable in any way as a result of our corresponding.",81:"The level of a person's mental outlook and activity has much more to do with length of life.",82:"My tutor instructed me of the sage's uniformity and honesty.",83:"I can scarcely guess how she always gripes about everything.",84:"Flying over rural Kansas by plane one fall evening was a delightful experience for passengers.",85:"If you have a sore throat, this corn and mushroom stew will help you.",86:"Respondents' respectful replies were related to their respective experiences.",87:"The duo friends were both dumb enough to duplicate each other's answers on the test, so they were known as troublemakers by the teachers at school.",88:"Wanting to honor as well as observe the hostess of great dignity, the villagers prepared a carnival.",89:"During the Trojan war, Achilles' twin brother, Bob, was vulnerable in his shins and shoulders, so he ran into trouble when his enemies shot arrows.",90:"The robust robber accidentally bumped against a rock and spilled his stolen goods, so he had to spend a lot of time picking them up.",91:"The sum of venture capital fell 53% from the previous year, to $202 million.",92:"I know a vintage barn where the corners are not at right angles.",93:"An artisan is carving a statue of the Athenian Gods and a carriage, inside the airport.",94:"Creeping plants covered the polished silver gate.",95:"Make sure to make up your mind about the restaurant because we need to be responsive for rest of the party.",96:"The issue of how to manage urban growth poses the highest stakes and complex policy decisions in the public area.",97:"The latest devices are useful for many tasks like browsing cyber space.",98:"The sweeping, amazing view made the hard climb worthwhile.",99:"Glass carries out an essential role in various scientific fields and industry.",100:"This will weaken subtle information about the light versus dark differences.",101:"Although sending the woman to prison is priority, the judicial system must take the matter of her pregnancy into consideration and send this prisoner to a maternity ward first.",102:"The natives are more capable of gaining muscle because their bodies boast larger bone structures in comparison to foreigners.",103:"Some claim that the Harlem Renaissance was insignificant and did not plant any seeds in the African-American fight for civil rights, but they represent a small minority.",104:"The wind force is consistent and continuous enough to blow tidal waves onto the shore.",105:"If the B-BOY Dance Crew cannot perform the 'lean and leap' moves, they should at least layer themselves on top of each other.",106:"Jill and Jack formed an awesome axis consisting of devious plots to overthrow their awkward babysitter.",107:"After being absent and excused from school for a whole week, Michelle abruptly showed up to her professor's office to request a pardon from her midterm exam.",108:"To be courageous under all circumstances requires strong determination.",109:"Because Michael's parents abused him, he has abnormal characteristics, such as deceiving others, and is reluctant to reveal his deepest feelings.",110:"Today's party was somewhat memorable and amusing because it was comprised of individuals who were curious to meet new people.",111:"Jimmy lost his wallet recently and became very pessimistic, so I told him to recollect where he put it last and try to poke around at that location.",112:"Innovation and regeneration require dramatic signals outside the company itself.",113:"Because the density of Seoul's population exceeds the norm, the city is far from dull and is quite efficient and ethnic.",114:"The perfect nickname for my niece is 'Ostrich', due to her curvy neck, but I do not tell her because she would not take it pleasantly.",115:"A high school junior tampered with the janitor's closet and irresponsibly tried to justify it as a joke.",116:"More often, an entire habitat does not completely disappear but instead is gradually reduced until only small patches remain.",117:"After looking at the context of the murder, the jury forum found that the defendant had contradicting remarks and furthermore, lied making the jury furious.",118:"The censorship committee banned the ballet on 1st Avenue and cut its budget because it was too bizarre.",119:"Journalists tend to have irregular schedules because they have to constantly scramble, search, and scope out their stories.",120:"Instead, the child acquires the heritage of his culture by observing and imitating adults."};
-const KO={};`41|우리는 여전히 외계 생명체를 전혀 볼 수 없다.
-42|이 유물은 이전에 손상을 입어서 개인 전문가가 그것을 보강하는 것을 도왔다.
-43|나는 많은 빚과 결점 때문에 지옥처럼 변해 버린 친숙한 공장을 방문했다.
-44|이것은 명백한 의미에서 법으로 시행할 수 있는 약속이다.
-45|그 간호사는 낙관적이 되려고 노력했고, 소리치는 환자에게 영양소에 관해 몇 가지 선택권을 제시했다.
-46|그 학교는 무도회 중 음주를 금지했고, 술을 갖고 있는 어떤 학생에게든 무거운 처벌을 부과했다.
-47|당분이 많이 첨가된 비타민을 주의해야 하는데, 그것들은 건강에 매우 해로울 수 있기 때문이다.
-48|궁극적으로, 이러한 이상한 문제들은 개별적으로 해결될 수 있다.
-49|일본 경제는 지구상의 파괴적인 지진 때문에 흔들리고 황폐해졌다.
-50|내 룸메이트는 자기 시트가 특별하다며 빨래를 마지막이 아니라 제일 먼저 하게 해 달라고 애원해서, 나는 그에게 진정하고 먼저 하라고 했다.
-51|황제는 거대한 제국을 다스리는 군주이다.
-52|우화는 읽기에 재미있고, 또한 삶의 장애물을 어떻게 다루는지 배우는 데 교훈적이다.
-53|그들의 신념에 의해 보존되어 온 것은 인류의 가장 귀중한 소유물들 가운데 속한다.
-54|너의 생각을 살펴보라, 그러면 그 생각들이 온통 과거나 미래에 얽매여 있다는 것을 알게 될 것이다.
-55|안내인이 지난번에 일을 엉망으로 했으니, 반드시 안내인에게 바닥을 철저하게 청소하라고 말해라.
-56|텔레비전 방송의 첫 실험은 1930년대 프랑스에서 시작되었지만, 프랑스 사람들은 새로운 기술을 쓰는 데 느렸다.
-57|'코스모스(Cosmos)'와 '유니버스(Universe)'라는 단어는 주로 지구 밖의 세계를 의미하는 동의어이다.
-58|나의 아버지는 우리의 정치적 대표자에게 분개하시는데, 그의 머리에 통찰력이나 영감이 없기 때문이다.
-59|상당히 활동적인 기질을 지닌 Ronny는 울타리 뛰어넘기라는 그가 좋아하는 재주를 부리곤 했다.
-61|예의 바른 정치가는 늘어나는 흡연자 비율이 우리 사회에 큰 상처를 남겼다고 말했다.
+const SENT={61:"The polite politician said the increasing proportion of smokers left a big scar on our society.",62:"I could hardly explain the grammar or handwriting of this letter without the expertise of a professional.",63:"People move to the wild to explore its caves and cliffs.",64:"A wise man will cultivate a servant's spirit for making him faithful to the mistress of the house.",66:"In the women's magazine \"Fasten Your Fashion\", there is always fast gossip about fashionable clothes.",67:"Those solemn but sweet organ notes had set up a revolution in him.",68:"When Steve's mother entered the room, she could only stare at a state of mess of steel merchandise that her son had purchased.",69:"Though we cannot dismiss his opinion completely, his argument is not persuasive.",70:"Although natives, including me, were generous to him and moreover, offered warm hospitality, he kept missing his hometown and got homesick.",71:"For most parents, rejoicing at their child's talents and nurturing them not to tease others seem to be the norm.",72:"At the farewell party, we were choked up with emotion by the beautiful chords made by fellows in the choir.",73:"Currency is merely a convenient medium of exchange.",74:"Back in the day, knights were earnest, chivalrous warriors who never dreaded their drastic duties.",75:"Their distinctive speckle patterns attracted too many harmful enemies.",76:"Solitude reveals all of nature's secrets to him and envelops him in its pleasure.",77:"Day by day, my stepmother serves the fried pork chops to the orphans who live around our town.",78:"From this standpoint, you can barely hear the spokesman's speech in the sport stadium because of the loud trumpets from the band.",79:"Since its foundation, the organization won the prize for its work in several districts.",80:"I hope that you no longer feel hurt or uncomfortable in any way as a result of our corresponding.",81:"The level of a person's mental outlook and activity has much more to do with length of life.",82:"My tutor instructed me of the sage's uniformity and honesty.",83:"I can scarcely guess how she always gripes about everything.",84:"Flying over rural Kansas by plane one fall evening was a delightful experience for passengers.",85:"If you have a sore throat, this corn and mushroom stew will help you.",86:"Respondents' respectful replies were related to their respective experiences.",87:"The duo friends were both dumb enough to duplicate each other's answers on the test, so they were known as troublemakers by the teachers at school.",88:"Wanting to honor as well as observe the hostess of great dignity, the villagers prepared a carnival.",89:"During the Trojan war, Achilles' twin brother, Bob, was vulnerable in his shins and shoulders, so he ran into trouble when his enemies shot arrows.",90:"The robust robber accidentally bumped against a rock and spilled his stolen goods, so he had to spend a lot of time picking them up.",91:"The sum of venture capital fell 53% from the previous year, to $202 million.",92:"I know a vintage barn where the corners are not at right angles.",93:"An artisan is carving a statue of the Athenian Gods and a carriage, inside the airport.",94:"Creeping plants covered the polished silver gate.",95:"Make sure to make up your mind about the restaurant because we need to be responsive for rest of the party.",96:"The issue of how to manage urban growth poses the highest stakes and complex policy decisions in the public area.",97:"The latest devices are useful for many tasks like browsing cyber space.",98:"The sweeping, amazing view made the hard climb worthwhile.",99:"Glass carries out an essential role in various scientific fields and industry.",100:"This will weaken subtle information about the light versus dark differences.",101:"Although sending the woman to prison is priority, the judicial system must take the matter of her pregnancy into consideration and send this prisoner to a maternity ward first.",102:"The natives are more capable of gaining muscle because their bodies boast larger bone structures in comparison to foreigners.",103:"Some claim that the Harlem Renaissance was insignificant and did not plant any seeds in the African-American fight for civil rights, but they represent a small minority.",104:"The wind force is consistent and continuous enough to blow tidal waves onto the shore.",105:"If the B-BOY Dance Crew cannot perform the 'lean and leap' moves, they should at least layer themselves on top of each other.",106:"Jill and Jack formed an awesome axis consisting of devious plots to overthrow their awkward babysitter.",107:"After being absent and excused from school for a whole week, Michelle abruptly showed up to her professor's office to request a pardon from her midterm exam.",108:"To be courageous under all circumstances requires strong determination.",109:"Because Michael's parents abused him, he has abnormal characteristics, such as deceiving others, and is reluctant to reveal his deepest feelings.",110:"Today's party was somewhat memorable and amusing because it was comprised of individuals who were curious to meet new people.",111:"Jimmy lost his wallet recently and became very pessimistic, so I told him to recollect where he put it last and try to poke around at that location.",112:"Innovation and regeneration require dramatic signals outside the company itself.",113:"Because the density of Seoul's population exceeds the norm, the city is far from dull and is quite efficient and ethnic.",114:"The perfect nickname for my niece is 'Ostrich', due to her curvy neck, but I do not tell her because she would not take it pleasantly.",115:"A high school junior tampered with the janitor's closet and irresponsibly tried to justify it as a joke.",116:"More often, an entire habitat does not completely disappear but instead is gradually reduced until only small patches remain.",117:"After looking at the context of the murder, the jury forum found that the defendant had contradicting remarks and furthermore, lied making the jury furious.",118:"The censorship committee banned the ballet on 1st Avenue and cut its budget because it was too bizarre.",119:"Journalists tend to have irregular schedules because they have to constantly scramble, search, and scope out their stories.",120:"Instead, the child acquires the heritage of his culture by observing and imitating adults."};
+const KO={};`61|예의 바른 정치가는 늘어나는 흡연자 비율이 우리 사회에 큰 상처를 남겼다고 말했다.
 62|나는 전문가의 전문 지식 없이는 이 편지의 문법이나 글씨를 거의 설명할 수 없다.
 63|사람들은 동굴과 절벽을 탐험하기 위해 야생의 자연으로 이동한다.
 64|현명한 사람은 하인이 그 집의 여주인에게 충실하도록 하인의 정신을 길러 줄 것이다.
@@ -1601,107 +1482,7 @@ const QN={};`1001|1
 1492|43~45
 1493|43~45
 1494|43~45`.split('\n').forEach(l=>{const [n,t]=l.split('|');QN[n]=t});
-const PH={};`201|stɪl
-202|ˈeɪbəl
-203|ˌɛkstrətəˈrɛstriəl
-204|ˈkriːtʃɚ
-205|(ˈnɑːt) ət ˈɔːl
-206|ˈrɛlɪk
-207|ˈpraɪɚ
-208|ˈpraɪvət
-209|prəˈfɛʃənəl
-210|ˌriːɪnˈfɔːrs
-211|fəˈmɪljɚ
-212|ˈfæktəri
-213|dɛt
-214|fɔːlt
-215|hɛl
-216|ˈprɑːmɪs
-217|ɪnˈfɔːrs
-218|lɔː
-219|klɪr
-220|ˌdɛfəˈnɪʃən
-221|nɝːs
-222|ˌɑːptəˈmɪstɪk
-223|ˈɑːpʃən
-224|ˈnuːtriənt
-225|ʃaʊt
-226|proʊˈhɪbɪt
-227|ɪmˈpoʊz
-228|ˈhɛvi
-229|hoʊld
-230|prɑːm
-231|wɑːtʃ ˈaʊt
-232|ˈvaɪtəmɪn
-233|ˈʃʊɡɚ
-234|ˈsʌbstəns
-235|ˈvɛri
-236|ˈʌltəmət
-237|wɪrd
-238|ˈprɑːbləm
-239|sɑːlv
-240|ˌɪndəˈvɪdʒuəli
-241|ɪˈkɑːnəmi
-242|ˈdɛvəsteɪt
-243|dɪˈstrʌktɪv
-244|ˈɝːθkweɪk
-245|ɝːθ
-246|pliːd
-247|ˈlɔːndri
-248|læst
-249|ˈspɛʃəl
-250|rɪˈlæks
-251|ˈɛmpərɚ
-252|ˈmɑːnɚk
-253|ˈɡʌvɚn
-254|ˈmæsɪv
-255|ˈɛmpaɪɚ
-256|ˈfeɪbəl
-257|fʌn
-258|ɪnˈstrʌktɪv
-259|ˈdiːl wɪð
-260|ˈɑːbstəkəl
-261|prɪˈzɝːv
-262|bɪˈlɔːŋ
-263|əˈmʌŋ
-264|ˈprɛʃəs
-265|mænˈkaɪnd
-266|ɪɡˈzæmɪn
-267|θɔːt
-268|bi ˈɑːkjəpaɪd wɪð
-269|pæst
-270|ˈfjuːtʃɚ
-271|tɛl
-272|ˈʌʃɚ
-273|ˈθɝːoʊ
-274|ˈvækjuːm
-275|ˈtɛrəbəl
-276|ɪkˈspɛrəmənt
-277|bɪˈɡɪn
-278|sloʊ
-279|ɪmˈplɔɪ
-280|tɛkˈnɑːlədʒi
-281|ˈkɑːzmoʊs
-282|ˈjuːnəvɝːs
-283|ˈsɪnənɪm
-284|ˈtʃiːfli
-285|ˈsɪɡnəfaɪ
-286|rɪˈzɛnt
-287|ˌrɛprɪˈzɛntətɪv
-288|hɛd
-289|ˈɪnsaɪt
-290|ˌɪnspəˈreɪʃən
-291|ˌdɪspəˈzɪʃən
-292|fiːt
-293|sprɪŋ
-294|ˈfeɪvərɪt
-295|fɛns
-296|ˈvɪnjɚd
-297|niːd
-298|ˈplɛnti əv
-299|ɪkˈspoʊz
-300|ˈklaɪmət
-301|seɪ
+const PH={};`301|seɪ
 302|ˌpɑːləˈtɪʃən
 303|prəˈpɔːrʃən
 304|skɑːr
