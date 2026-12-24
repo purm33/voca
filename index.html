@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>영단어 암기</title>
-<meta name="claude:search" content="영어 단어장 웹앱. 단어를 누르면 뜻이 나오고, 미국식 발음기호 옆 버튼으로 발음을 듣는다. 20개씩 묶음으로 넘기며 외우고, 별표를 누른 못 외운 단어는 따로 모아 다시 연습하고, 4지선다로 뜻이나 단어를 고르는 연습도 한다.">
+<meta name="claude:search" content="영어 단어장 웹앱. 단어를 누르면 뜻이 나오고, 미국식 발음기호 옆 버튼으로 발음을 듣는다. 100개씩 묶음으로 넘기며 외우고, 별표를 누른 못 외운 단어는 따로 모아 다시 연습하고, 4지선다로 뜻이나 단어를 고르는 연습도 한다.">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=Noto+Sans:wght@400;500&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0f1220);--ink:light-dark(#141726,#eceef7);--soft:light-dark(#5d6275,#a6abc0);--line:light-dark(#e3e5ee,#2a2f45);--card:light-dark(#f4f5fa,#181c2e);--blue:light-dark(#1d2f8a,#8fa3ff);--red:light-dark(#d4202c,#ff5a63);--en:"Archivo",system-ui,sans-serif;--ipa:"Noto Sans","Charis SIL","Segoe UI",sans-serif}
@@ -2282,11 +2282,12 @@ const $=i=>document.getElementById(i);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LAST=W[W.length-1].n;
 const SETS=[{t:'수능 기출 문장 단어',a:W[0].n,b:W.filter(x=>x.n<1001).at(-1).n},{t:'단어정리 (모의고사 1~45번)',a:1001,b:LAST}];
-const BLOCKS=[];SETS.forEach((s,si)=>{for(let i=s.a;i<=s.b;i+=20)BLOCKS.push([i,Math.min(i+19,s.b),si])});
+const BLOCKS=[];SETS.forEach((s,si)=>{for(let i=s.a;i<=s.b;i+=100)BLOCKS.push([i,Math.min(i+99,s.b),si])});
 const KEY='vocab101_400_v1';
 let saved={};try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){}
 const U=Object.assign({star:{}},saved.U||{});
 if(typeof U.blk!=='number')U.blk=0;
+if(!U.mig2){U.blk=0;U.qr='';U.mig2=true}
 if(!U.mig1){const s={};Object.keys(U.star).forEach(k=>{const n=+k;s[n>400&&n<=894?n+600:n]=U.star[k]});U.star=s;U.mig1=true;U.blk=0}
 W.forEach(x=>{if(U.star[x.n]===undefined)U.star[x.n]=x.star});
 save();
